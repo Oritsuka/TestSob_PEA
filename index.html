@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อสอบจำลอง กฟภ. 100 ข้อ (แนวทางการติวสอบ)</title>
+    <style>
+        :root {
+            --bg: #0b1220;
+            --panel: #121b2e;
+            --panel2: #16223a;
+            --text: #e7ecf7;
+            --muted: #93a1bd;
+            --accent: #f2b134;
+            --accent2: #3ecf8e;
+            --danger: #ef5b5b;
+            --border: #223252;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(1200px 600px at 10% -10%, #16264a 0%, var(--bg) 55%);
+            color: var(--text);
+            font-family: "Sarabun", "Noto Sans Thai", "Segoe UI", sans-serif;
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        header {
+            padding: 32px 20px 20px;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            letter-spacing: .12em;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(22px, 4vw, 32px);
+            margin: 6px 0 8px;
+            font-weight: 800;
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 15px;
+            max-width: 680px;
+        }
+
+        .notice {
+            margin-top: 16px;
+            background: #1c2745;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            color: #cdd7ef;
+        }
+
+        .toolbar {
+            max-width: 920px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .filterBtn {
+            background: var(--panel2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all .15s ease;
+        }
+
+        .filterBtn::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--dot);
+            display: inline-block;
+        }
+
+        .filterBtn.active {
+            border-color: var(--dot);
+            background: color-mix(in srgb, var(--dot) 18%, var(--panel2));
+        }
+
+        .filterBtn.all {
+            --dot: var(--accent);
+        }
+
+        .statBar {
+            max-width: 920px;
+            margin: 14px auto 0;
+            padding: 14px 20px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: rgba(11, 18, 32, .92);
+            backdrop-filter: blur(6px);
+            z-index: 20;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .statItem {
+            font-size: 13.5px;
+            color: var(--muted);
+        }
+
+        .statItem b {
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        .progressWrap {
+            flex: 1 1 160px;
+            height: 8px;
+            background: #1c2745;
+            border-radius: 999px;
+            overflow: hidden;
+            min-width: 120px;
+        }
+
+        .progressFill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            transition: width .25s ease;
+        }
+
+        .actionBtn {
+            background: var(--accent);
+            color: #1a1200;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+        }
+
+        .actionBtn.secondary {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--catcolor, var(--accent));
+        }
+
+        .cardTop {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .qnum {
+            font-size: 12.5px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .catTag {
+            font-size: 11.5px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--catcolor) 22%, transparent);
+            color: color-mix(in srgb, var(--catcolor) 60%, white);
+            font-weight: 700;
+            letter-spacing: .02em;
+        }
+
+        .qtext {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 4px 0 14px;
+            color: #f3f6fd;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .opt {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            background: var(--panel2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14.5px;
+            transition: border-color .12s ease, background .12s ease;
+        }
+
+        .opt:hover {
+            border-color: color-mix(in srgb, var(--catcolor) 60%, var(--border));
+        }
+
+        .opt .letter {
+            flex: 0 0 auto;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #24345a;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .opt.correct {
+            border-color: var(--accent2);
+            background: color-mix(in srgb, var(--accent2) 16%, var(--panel2));
+        }
+
+        .opt.correct .letter {
+            background: var(--accent2);
+            color: #06301c;
+        }
+
+        .opt.wrong {
+            border-color: var(--danger);
+            background: color-mix(in srgb, var(--danger) 14%, var(--panel2));
+        }
+
+        .opt.wrong .letter {
+            background: var(--danger);
+            color: #360606;
+        }
+
+        .opt.disabled {
+            cursor: default;
+        }
+
+        .explain {
+            margin-top: 12px;
+            padding: 12px 14px;
+            background: #0e1730;
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            font-size: 13.5px;
+            color: #c6d1ee;
+            display: none;
+        }
+
+        .explain.show {
+            display: block;
+        }
+
+        .explain b {
+            color: var(--accent2);
+        }
+
+        footer {
+            max-width: 920px;
+            margin: 30px auto 10px;
+            padding: 0 20px;
+            color: var(--muted);
+            font-size: 12.5px;
+        }
+
+        .answerKey {
+            max-width: 920px;
+            margin: 10px auto 40px;
+            padding: 20px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .answerKey h2 {
+            font-size: 17px;
+            margin-top: 0;
+        }
+
+        .keyGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+            gap: 6px;
+            font-size: 12.5px;
+        }
+
+        .keyGrid div {
+            background: var(--panel2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 5px 4px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .keyGrid b {
+            color: var(--accent2);
+        }
+
+        @media print {
+
+            .statBar,
+            .toolbar {
+                display: none;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .card {
+                break-inside: avoid;
+                border-color: #ccc;
+            }
+
+            .explain {
+                display: block !important;
+                background: #f4f4f4;
+                color: #222;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="eyebrow">แบบทดสอบจำลอง · เพื่อการฝึกฝนเท่านั้น</div>
+        <h1>ข้อสอบจำลอง การไฟฟ้าส่วนภูมิภาค (กฟภ.) 100 ข้อ</h1>
+        <p class="sub">คละเนื้อหา 6 หมวด: คณิตศาสตร์ · ภาษาไทย · ภาษาอังกฤษ · การคิดวิเคราะห์เชิงตรรกะ ·
+            ความรู้เกี่ยวกับ กฟภ. · พื้นฐานไฟฟ้าระดับ ปวช./ปวส. คลิกเลือกคำตอบเพื่อดูเฉลยและวิธีทำได้ทันที</p>
+        <div class="notice">
+            ⚠️ ข้อสอบชุดนี้เป็น <b>ข้อสอบจำลองที่จัดทำขึ้นเพื่อการฝึกฝน</b>
+            อ้างอิงแนวเนื้อหาที่หน่วยงานรัฐวิสาหกิจไทยมักออกสอบเท่านั้น ไม่ใช่ข้อสอบจริงของ กฟภ.
+            และไม่มีการรับประกันว่าเนื้อหา รูปแบบ หรือสัดส่วนข้อสอบจะตรงกับข้อสอบจริงที่จะจัดสอบ
+        </div>
+    </header>
+
+    <div class="toolbar">
+        <button class="filterBtn all active" data-cat="all">ทั้งหมด (100 ข้อ)</button>
+        <button class="filterBtn" data-cat="คณิตศาสตร์" style="--dot:#2563eb">คณิตศาสตร์</button>
+        <button class="filterBtn" data-cat="ภาษาไทย" style="--dot:#b91c1c">ภาษาไทย</button>
+        <button class="filterBtn" data-cat="ภาษาอังกฤษ" style="--dot:#0f766e">ภาษาอังกฤษ</button>
+        <button class="filterBtn" data-cat="การคิดวิเคราะห์เชิงตรรกะ"
+            style="--dot:#7c3aed">การคิดวิเคราะห์เชิงตรรกะ</button>
+        <button class="filterBtn" data-cat="ความรู้ทั่วไปและเกี่ยวกับ กฟภ."
+            style="--dot:#a16207">ความรู้ทั่วไปและเกี่ยวกับ กฟภ.</button>
+        <button class="filterBtn" data-cat="พื้นฐานไฟฟ้า" style="--dot:#c2410c">พื้นฐานไฟฟ้า</button>
+    </div>
+
+    <div class="statBar">
+        <div class="statItem">ตอบแล้ว <b id="answeredCount">0</b>/<span id="totalCount">100</span></div>
+        <div class="progressWrap">
+            <div class="progressFill" id="progressFill"></div>
+        </div>
+        <div class="statItem">ถูก <b id="correctCount" style="color:var(--accent2)">0</b> · ผิด <b id="wrongCount"
+                style="color:var(--danger)">0</b></div>
+        <button class="actionBtn" id="revealAllBtn">แสดงเฉลยทั้งหมด</button>
+        <button class="actionBtn secondary" id="resetBtn">เริ่มทำใหม่</button>
+    </div>
+
+    <main id="quizContainer"></main>
+
+    <div class="answerKey">
+        <h2>ตารางเฉลยสรุป (Answer Key)</h2>
+        <div class="keyGrid" id="keyGrid"></div>
+    </div>
+
+    <footer>
+        จัดทำโดย Claude เพื่อการฝึกฝนก่อนสอบ ข้อสอบจริงของ กฟภ. เป็นความลับและไม่มีการเผยแพร่ล่วงหน้า
+        โปรดใช้ชุดข้อสอบนี้เป็นเพียงแนวทางประกอบการทบทวนความรู้พื้นฐานเท่านั้น
+    </footer>
+
+    <script>
+        const questions = [{
+            "cat": "คณิตศาสตร์",
+            "q": "สินค้าราคาทุน 1,200 บาท ขายลดราคา 15% ราคาขายเท่าใด",
+            "options": ["1,000 บาท", "1,020 บาท", "1,050 บาท", "980 บาท"],
+            "correct": 1,
+            "explain": "<b>วิธีทำ:</b><br>1. หาจำนวนเงินที่ลดราคา: 15% ของ 1,200 <br>&nbsp;&nbsp;&nbsp;= (15/100) × 1,200 = 180 บาท<br>2. หาราคาขาย: ราคาทุน - ส่วนลด <br>&nbsp;&nbsp;&nbsp;= 1,200 - 180 = 1,020 บาท"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "จำนวน 3 จำนวนมีค่าเฉลี่ยเท่ากับ 24 ถ้าจำนวนที่สี่คือ 36 ค่าเฉลี่ยของทั้งสี่จำนวนเป็นเท่าใด",
+            "options": ["26", "27", "28", "30"],
+            "correct": 1,
+            "explain": "<b>วิธีทำ:</b><br>1. หาผลรวมของ 3 จำนวนแรก: 24 × 3 = 72<br>2. นำมารวมกับจำนวนที่สี่: 72 + 36 = 108<br>3. หาค่าเฉลี่ยใหม่: นำผลรวมหารด้วย 4 (จำนวนทั้งหมด)<br>&nbsp;&nbsp;&nbsp;= 108 ÷ 4 = 27"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "เงินต้น 5,000 บาท ฝากธนาคารดอกเบี้ย 4% ต่อปี (ดอกเบี้ยแบบไม่ทบต้น) ครบ 2 ปี จะได้ดอกเบี้ยรวมกี่บาท",
+            "options": ["200 บาท", "400 บาท", "450 บาท", "500 บาท"],
+            "correct": 1,
+            "explain": "<b>วิธีทำ:</b><br>1. สูตรดอกเบี้ย = เงินต้น × อัตราดอกเบี้ย × ระยะเวลา(ปี)<br>2. แทนค่า: ดอกเบี้ย = 5,000 × (4/100) × 2<br>3. คำนวณ: 5,000 × 0.04 = 200 บาท (ต่อปี)<br>&nbsp;&nbsp;&nbsp;= 200 × 2 ปี = 400 บาท"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "รถวิ่งด้วยความเร็ว 60 กม./ชม. เป็นเวลา 2 ชั่วโมง 30 นาที จะได้ระยะทางเท่าใด",
+            "options": ["120 กม.", "130 กม.", "150 กม.", "160 กม."],
+            "correct": 2,
+            "explain": "<b>วิธีทำ:</b><br>1. แปลงเวลาให้เป็นหน่วยชั่วโมง: 2 ชม. 30 นาที = 2.5 ชั่วโมง<br>2. ใช้สูตร: ระยะทาง = ความเร็ว × เวลา<br>3. แทนค่า: 60 กม./ชม. × 2.5 ชม. = 150 กิโลเมตร"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "ท่อน้ำที่ 1 เติมน้ำเต็มถังใน 4 ชั่วโมง ท่อที่ 2 เติมเต็มใน 6 ชั่วโมง ถ้าเปิดพร้อมกันจะเติมเต็มถังในกี่ชั่วโมง",
+            "options": ["2 ชั่วโมง", "2.4 ชั่วโมง", "2.5 ชั่วโมง", "3 ชั่วโมง"],
+            "correct": 1,
+            "explain": "<b>วิธีทำ:</b><br>1. ใน 1 ชม. ท่อที่ 1 เติมได้ 1/4 ของถัง<br>2. ใน 1 ชม. ท่อที่ 2 เติมได้ 1/6 ของถัง<br>3. เปิดพร้อมกัน 1 ชม. เติมได้ = (1/4) + (1/6) = (3/12) + (2/12) = 5/12 ของถัง<br>4. เวลาที่ใช้จนเต็มถัง (กลับเศษเป็นส่วน) = 12/5 = 2.4 ชั่วโมง"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "3/4 + 1/6 มีค่าเท่าใด",
+            "options": ["5/6", "11/12", "7/8", "1"],
+            "correct": 1,
+            "explain": "<b>วิธีทำ:</b><br>1. หา ค.ร.น. ของส่วน 4 และ 6 คือ 12<br>2. แปลงเศษส่วนให้ส่วนเท่ากัน:<br>&nbsp;&nbsp;&nbsp;3/4 = (3×3)/(4×3) = 9/12<br>&nbsp;&nbsp;&nbsp;1/6 = (1×2)/(6×2) = 2/12<br>3. นำมาบวกกัน: 9/12 + 2/12 = 11/12"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "สี่เหลี่ยมผืนผ้ากว้าง 8 เมตร ยาว 15 เมตร มีพื้นที่เท่าใด",
+            "options": ["100 ตร.ม.", "110 ตร.ม.", "120 ตร.ม.", "130 ตร.ม."],
+            "correct": 2,
+            "explain": "<b>วิธีทำ:</b><br>1. สูตรพื้นที่สี่เหลี่ยมผืนผ้า = กว้าง × ยาว<br>2. แทนค่า: 8 × 15 = 120<br>3. ดังนั้น พื้นที่เท่ากับ 120 ตารางเมตร"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "รั้วรอบที่ดินสี่เหลี่ยมจัตุรัสด้านละ 25 เมตร มีความยาวรอบรั้วเท่าใด",
+            "options": ["80 เมตร", "90 เมตร", "100 เมตร", "120 เมตร"],
+            "correct": 2,
+            "explain": "<b>วิธีทำ:</b><br>1. สี่เหลี่ยมจัตุรัสมีด้านยาวเท่ากัน 4 ด้าน<br>2. สูตรความยาวรอบรูป = ด้าน × 4<br>3. แทนค่า: 25 × 4 = 100 เมตร"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "ถ้า x + 7 = 2x - 5 แล้ว x มีค่าเท่าใด",
+            "options": ["10", "11", "12", "13"],
+            "correct": 2,
+            "explain": "<b>วิธีทำ:</b> ย้ายข้างสมการเพื่อหาตัวแปร x<br>1. จาก x + 7 = 2x - 5<br>2. ย้าย x ไปฝั่งขวา: 7 = 2x - x - 5<br>3. จะได้: 7 = x - 5<br>4. ย้าย -5 ไปฝั่งซ้าย: 7 + 5 = x<br>5. สรุป x = 12"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "อายุพ่อมากกว่าอายุลูก 24 ปี อีก 6 ปีข้างหน้าอายุพ่อจะเป็น 3 เท่าของอายุลูก ปัจจุบันลูกอายุเท่าใด",
+            "options": ["6 ปี", "8 ปี", "9 ปี", "10 ปี"],
+            "correct": 0,
+            "explain": "<b>วิธีทำ:</b><br>1. กำหนดให้ ปัจจุบันลูกอายุ = x ปี, พ่อจะอายุ = x + 24 ปี<br>2. อีก 6 ปีข้างหน้า: ลูกอายุ = x + 6, พ่ออายุ = (x + 24) + 6 = x + 30<br>3. ตั้งสมการ (พ่อเป็น 3 เท่าของลูก): x + 30 = 3(x + 6)<br>4. แก้สมการ: x + 30 = 3x + 18<br>&nbsp;&nbsp;&nbsp;30 - 18 = 3x - x<br>&nbsp;&nbsp;&nbsp;12 = 2x<br>&nbsp;&nbsp;&nbsp;x = 6 (ปัจจุบันลูกอายุ 6 ปี)"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "สารละลายเกลือเข้มข้น 20% หนัก 500 กรัม ถ้าเติมน้ำอีก 250 กรัม ความเข้มข้นใหม่ประมาณเท่าใด",
+            "options": ["10%", "13.3%", "15%", "20%"],
+            "correct": 1,
+            "explain": "<b>วิธีทำ:</b><br>1. หาปริมาณเกลือเดิม: 20% ของ 500g = (20/100) × 500 = 100 กรัม<br>2. หาน้ำหนักสารละลายรวมใหม่: 500 + 250 = 750 กรัม (ปริมาณเกลือยังคง 100g)<br>3. หาความเข้มข้นใหม่: (เกลือ / น้ำหนักรวม) × 100<br>&nbsp;&nbsp;&nbsp;= (100 / 750) × 100 ≈ 13.33%"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "5 กิโลเมตร เท่ากับกี่เมตร",
+            "options": ["500 เมตร", "5,000 เมตร", "50,000 เมตร", "50 เมตร"],
+            "correct": 1,
+            "explain": "<b>วิธีทำ:</b><br>1. มาตราส่วน: 1 กิโลเมตร = 1,000 เมตร<br>2. ดังนั้น 5 กิโลเมตร = 5 × 1,000 = 5,000 เมตร"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "ปัจจุบันเวลา 09:45 น. อีก 3 ชั่วโมง 40 นาที จะเป็นเวลาเท่าใด",
+            "options": ["12:25 น.", "13:15 น.", "13:25 น.", "13:35 น."],
+            "correct": 2,
+            "explain": "<b>วิธีทำ:</b><br>1. บวกชั่วโมง: 09:00 + 3 ชั่วโมง = 12:00 น.<br>2. บวกนาที: 45 นาที + 40 นาที = 85 นาที (เท่ากับ 1 ชั่วโมง 25 นาที)<br>3. นำมารวมกัน: 12:00 + 1 ชั่วโมง 25 นาที = 13:25 น."
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "โยนเหรียญ 2 เหรียญพร้อมกัน ความน่าจะเป็นที่จะได้หัวทั้งสองเหรียญเท่ากับเท่าใด",
+            "options": ["1/2", "1/3", "1/4", "1/8"],
+            "correct": 2,
+            "explain": "<b>วิธีทำ:</b><br>1. เหตุการณ์ทั้งหมดที่เป็นไปได้มี 4 แบบ คือ: หัว-หัว (HH), หัว-ก้อย (HT), ก้อย-หัว (TH), ก้อย-ก้อย (TT)<br>2. เหตุการณ์ที่ต้องการ (หัว-หัว) มี 1 แบบ<br>3. ความน่าจะเป็น = เหตุการณ์ที่ต้องการ / เหตุการณ์ทั้งหมด = 1/4"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "ผลรวมของจำนวนเต็ม 1 ถึง 20 มีค่าเท่าใด",
+            "options": ["190", "200", "210", "220"],
+            "correct": 2,
+            "explain": "<b>วิธีทำ:</b><br>ใช้สูตรผลบวกเลขเรียงกัน: n(n+1) / 2<br>1. เมื่อ n = 20 (จำนวนสุดท้าย)<br>2. แทนค่า: 20(20+1) / 2<br>&nbsp;&nbsp;&nbsp;= (20 × 21) / 2<br>&nbsp;&nbsp;&nbsp;= 420 / 2 = 210"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "40% ของ 25% ของ 800 มีค่าเท่าใด",
+            "options": ["60", "70", "80", "90"],
+            "correct": 2,
+            "explain": "<b>วิธีทำ:</b> คำนวณจากหลังไปหน้า<br>1. หา 25% ของ 800: (25/100) × 800 = 200<br>2. หา 40% ของ 200: (40/100) × 200 = 80<br><i>(หรือนำ 0.40 × 0.25 × 800 = 0.10 × 800 = 80)</i>"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "ราคาสินค้าลดลง 20% แล้วลดอีก 10% จากราคาที่ลดครั้งแรก ราคาสุดท้ายลดลงจากราคาเดิมกี่เปอร์เซ็นต์",
+            "options": ["28%", "30%", "32%", "26%"],
+            "correct": 0,
+            "explain": "<b>วิธีทำ:</b> สมมติราคาเดิม 100 บาท<br>1. ลดครั้งแรก 20%: เหลือ 100 - 20 = 80 บาท<br>2. ลดครั้งที่สอง 10% ของ 80 บาท: ลดไป 8 บาท (เหลือ 80 - 8 = 72 บาท)<br>3. ราคาสุดท้าย 72 บาท หมายความว่าลดไปจาก 100 บาท คือ 100 - 72 = 28 บาท (คิดเป็น 28%)"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "เลข 2 จำนวนมีผลบวกเท่ากับ 45 และผลต่างเท่ากับ 9 จำนวนที่มากกว่าคือเท่าใด",
+            "options": ["25", "26", "27", "28"],
+            "correct": 2,
+            "explain": "<b>วิธีทำ:</b> ให้จำนวนมาก = x, จำนวนน้อย = y<br>1. สมการที่ 1: x + y = 45<br>2. สมการที่ 2: x - y = 9<br>3. นำสองสมการมาบวกกัน: (x + y) + (x - y) = 45 + 9<br>&nbsp;&nbsp;&nbsp;2x = 54<br>&nbsp;&nbsp;&nbsp;x = 27 (จำนวนที่มากกว่าคือ 27)"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "แบ่งเงิน 900 บาท ให้ A, B, C ตามอัตราส่วน 2:3:4 B จะได้เงินเท่าใด",
+            "options": ["200 บาท", "250 บาท", "300 บาท", "350 บาท"],
+            "correct": 2,
+            "explain": "<b>วิธีทำ:</b><br>1. หาจำนวนส่วนทั้งหมด: 2 + 3 + 4 = 9 ส่วน<br>2. หาค่าของ 1 ส่วน: 900 ÷ 9 = 100 บาท<br>3. B ได้ส่วนแบ่ง 3 ส่วน: นำ 3 × 100 = 300 บาท"
+        },
+        {
+            "cat": "คณิตศาสตร์",
+            "q": "รูปสามเหลี่ยมมีฐานยาว 10 ซม. สูง 6 ซม. มีพื้นที่เท่าใด",
+            "options": ["20 ตร.ซม.", "25 ตร.ซม.", "30 ตร.ซม.", "35 ตร.ซม."],
+            "correct": 2,
+            "explain": "<b>วิธีทำ:</b><br>1. สูตรพื้นที่สามเหลี่ยม = 1/2 × ฐาน × สูง<br>2. แทนค่า: 1/2 × 10 × 6<br>3. คำนวณ: 5 × 6 = 30 ตารางเซนติเมตร"
+        }];
+        const catColors = { "คณิตศาสตร์": "#2563eb", "ภาษาไทย": "#b91c1c", "ภาษาอังกฤษ": "#0f766e", "การคิดวิเคราะห์เชิงตรรกะ": "#7c3aed", "ความรู้ทั่วไปและเกี่ยวกับ กฟภ.": "#a16207", "พื้นฐานไฟฟ้า": "#c2410c" };
+        const letters = ["ก", "ข", "ค", "ง"];
+
+        const container = document.getElementById('quizContainer');
+        const keyGrid = document.getElementById('keyGrid');
+        let answers = {}; // index -> {selected, correct}
+
+        function render() {
+            container.innerHTML = "";
+            keyGrid.innerHTML = "";
+            questions.forEach((q, i) => {
+                const color = catColors[q.cat] || "#f2b134";
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.setProperty('--catcolor', color);
+                card.dataset.cat = q.cat;
+                card.dataset.idx = i;
+
+                const top = document.createElement('div');
+                top.className = 'cardTop';
+                top.innerHTML = `<span class="qnum">ข้อที่ ${i + 1}</span><span class="catTag">${q.cat}</span>`;
+                card.appendChild(top);
+
+                const qtext = document.createElement('div');
+                qtext.className = 'qtext';
+                qtext.textContent = q.q;
+                card.appendChild(qtext);
+
+                const opts = document.createElement('div');
+                opts.className = 'options';
+                q.options.forEach((optText, oi) => {
+                    const opt = document.createElement('div');
+                    opt.className = 'opt';
+                    opt.innerHTML = `<span class="letter">${letters[oi]}</span><span>${optText}</span>`;
+                    opt.addEventListener('click', () => selectAnswer(i, oi));
+                    opts.appendChild(opt);
+                });
+                card.appendChild(opts);
+
+                const explain = document.createElement('div');
+                explain.className = 'explain';
+                explain.innerHTML = `<b>เฉลย: ${letters[q.correct]}. ${q.options[q.correct]}</b><br>${q.explain}`;
+                card.appendChild(explain);
+
+                container.appendChild(card);
+
+                const keyCell = document.createElement('div');
+                keyCell.innerHTML = `${i + 1}. <b>${letters[q.correct]}</b>`;
+                keyGrid.appendChild(keyCell);
+            });
+        }
+
+        function selectAnswer(qIdx, optIdx) {
+            if (answers[qIdx] !== undefined) return; // already answered
+            const q = questions[qIdx];
+            const isCorrect = optIdx === q.correct;
+            answers[qIdx] = { selected: optIdx, correct: isCorrect };
+
+            const card = container.querySelector(`.card[data-idx="${qIdx}"]`);
+            const optEls = card.querySelectorAll('.opt');
+            optEls.forEach((el, oi) => {
+                el.classList.add('disabled');
+                if (oi === q.correct) el.classList.add('correct');
+                if (oi === optIdx && !isCorrect) el.classList.add('wrong');
+            });
+            card.querySelector('.explain').classList.add('show');
+            updateStats();
+        }
+
+        function revealAll() {
+            questions.forEach((q, i) => {
+                if (answers[i] === undefined) {
+                    const card = container.querySelector(`.card[data-idx="${i}"]`);
+                    const optEls = card.querySelectorAll('.opt');
+                    optEls.forEach((el, oi) => {
+                        el.classList.add('disabled');
+                        if (oi === q.correct) el.classList.add('correct');
+                    });
+                    card.querySelector('.explain').classList.add('show');
+                }
+            });
+        }
+
+        function resetQuiz() {
+            answers = {};
+            render();
+            updateStats();
+            applyFilter(currentFilter);
+        }
+
+        function updateStats() {
+            const answeredKeys = Object.keys(answers);
+            const answered = answeredKeys.length;
+            const correct = answeredKeys.filter(k => answers[k].correct).length;
+            const wrong = answered - correct;
+            document.getElementById('answeredCount').textContent = answered;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('wrongCount').textContent = wrong;
+            document.getElementById('progressFill').style.width = (answered / questions.length * 100) + '%';
+        }
+
+        let currentFilter = 'all';
+        function applyFilter(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+            });
+            document.querySelectorAll('.filterBtn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cat === cat);
+            });
+        }
+
+        document.querySelectorAll('.filterBtn').forEach(btn => {
+            btn.addEventListener('click', () => applyFilter(btn.dataset.cat));
+        });
+        document.getElementById('revealAllBtn').addEventListener('click', revealAll);
+        document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+
+        render();
+        updateStats();
+    </script>
+
+</body>
+
+</html>
