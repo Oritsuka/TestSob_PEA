@@ -1,0 +1,2860 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติวสอบ ก.พ. ปี 70 · อนุกรม / อังกฤษ / กฎหมาย</title>
+    <style>
+        :root {
+            --bg: #0b1220;
+            --panel: #121b2e;
+            --panel2: #16223a;
+            --text: #e7ecf7;
+            --muted: #93a1bd;
+            --accent: #f2b134;
+            --accent2: #3ecf8e;
+            --info: #38bdf8;
+            --purple: #a78bfa;
+            --danger: #ef5b5b;
+            --border: #223252;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(1200px 600px at 10% -10%, #16264a 0%, var(--bg) 55%);
+            color: var(--text);
+            font-family: "Sarabun", "Noto Sans Thai", "Segoe UI", sans-serif;
+            line-height: 1.65;
+            padding-bottom: 90px;
+        }
+
+        header {
+            padding: 32px 20px 16px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            letter-spacing: .1em;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(22px, 4vw, 32px);
+            margin: 6px 0 8px;
+            font-weight: 800;
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 15px;
+            max-width: 720px;
+            margin: 0;
+        }
+
+        .notice {
+            margin-top: 14px;
+            background: #1c2745;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            color: #cdd7ef;
+        }
+
+        /* Subject Tabs */
+        .subjectTabs {
+            max-width: 960px;
+            margin: 18px auto 0;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .subjectTab {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all .15s ease;
+            font-family: inherit;
+        }
+
+        .subjectTab:hover {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        .subjectTab.active {
+            background: color-mix(in srgb, var(--accent) 16%, var(--panel2));
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        .badge {
+            font-size: 11px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: #24345a;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .subjectTab.active .badge {
+            background: var(--accent);
+            color: #1a1203;
+        }
+
+        .subjectTab .badge.soon {
+            background: #1f2b47;
+            color: #7c8fb3;
+        }
+
+        /* Sub-category Toolbar */
+        .toolbar {
+            max-width: 960px;
+            margin: 16px auto 0;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .filterBtn {
+            background: var(--panel2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all .15s ease;
+            font-family: inherit;
+        }
+
+        .filterBtn::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--dot, var(--accent));
+            display: inline-block;
+        }
+
+        .filterBtn.active {
+            border-color: var(--dot, var(--accent));
+            background: color-mix(in srgb, var(--dot, var(--accent)) 18%, var(--panel2));
+        }
+
+        /* Sticky Stat & Timer Bar */
+        .statBar {
+            max-width: 960px;
+            margin: 14px auto 0;
+            padding: 12px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            background: rgba(11, 18, 32, .94);
+            backdrop-filter: blur(8px);
+            z-index: 20;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .statRow {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .statItem {
+            font-size: 13.5px;
+            color: var(--muted);
+        }
+
+        .statItem b {
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        .progressWrap {
+            flex: 1 1 140px;
+            height: 8px;
+            background: #1c2745;
+            border-radius: 999px;
+            overflow: hidden;
+            min-width: 100px;
+        }
+
+        .progressFill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            transition: width .25s ease;
+        }
+
+        /* Timer Box */
+        .timerBar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 10px;
+        }
+
+        .timerDisplay {
+            font-family: "Consolas", "Courier New", monospace;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--accent);
+            min-width: 74px;
+            letter-spacing: 0.04em;
+        }
+
+        .timerDisplay.warning {
+            color: #fb923c;
+        }
+
+        .timerDisplay.danger {
+            color: var(--danger);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .45; }
+        }
+
+        .timerSelect {
+            background: var(--panel2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 5px 8px;
+            font-size: 12.5px;
+            font-family: inherit;
+        }
+
+        .actionBtn {
+            background: var(--accent);
+            color: #161002;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: opacity .15s ease, transform .1s ease;
+        }
+
+        .actionBtn:hover {
+            opacity: .9;
+        }
+
+        .actionBtn:active {
+            transform: scale(.98);
+        }
+
+        .actionBtn.secondary {
+            background: var(--panel2);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .actionBtn.small {
+            padding: 4px 10px;
+            font-size: 12.5px;
+        }
+
+        .actionBtn.green {
+            background: var(--accent2);
+            color: #052617;
+        }
+
+        .avgTime {
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-left: auto;
+        }
+
+        .avgTime b {
+            color: var(--info);
+        }
+
+        /* Quiz Container & Cards */
+        main {
+            max-width: 960px;
+            margin: 18px auto 0;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--catcolor, var(--accent));
+            border-radius: var(--radius);
+            padding: 18px 20px;
+        }
+
+        .cardTop {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .qnum {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .catTag {
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            color: var(--text);
+            background: color-mix(in srgb, var(--catcolor, var(--accent)) 25%, #0e1628);
+            border: 1px solid color-mix(in srgb, var(--catcolor, var(--accent)) 55%, transparent);
+        }
+
+        .qtext {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .seriesBox {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin: 10px 0 16px;
+        }
+
+        .seriesItem {
+            background: #0e1730;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 18px;
+            font-weight: 800;
+            font-family: "Consolas", "Sarabun", monospace;
+            color: #f8fafc;
+        }
+
+        .seriesItem.blank {
+            border-color: var(--accent);
+            border-style: dashed;
+            color: var(--accent);
+            min-width: 52px;
+            text-align: center;
+        }
+
+        .seriesArrow {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+        }
+
+        .opt {
+            background: var(--panel2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: border-color .12s ease, background .12s ease;
+        }
+
+        .opt:hover:not(.disabled) {
+            border-color: color-mix(in srgb, var(--catcolor, var(--accent)) 65%, var(--border));
+        }
+
+        .opt .letter {
+            flex: 0 0 auto;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: #24345a;
+            color: var(--muted);
+            font-size: 12.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .opt.correct {
+            border-color: var(--accent2);
+            background: color-mix(in srgb, var(--accent2) 16%, var(--panel2));
+        }
+
+        .opt.correct .letter {
+            background: var(--accent2);
+            color: #06301c;
+        }
+
+        .opt.wrong {
+            border-color: var(--danger);
+            background: color-mix(in srgb, var(--danger) 14%, var(--panel2));
+        }
+
+        .opt.wrong .letter {
+            background: var(--danger);
+            color: #360606;
+        }
+
+        .opt.disabled {
+            cursor: default;
+        }
+
+        /* 3-Layer Explanation Box */
+        .explain {
+            margin-top: 14px;
+            padding: 14px 16px;
+            background: #0d162c;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .explain.show {
+            display: block;
+        }
+
+        .explainHead {
+            color: var(--accent2);
+            font-weight: 800;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .explainGrid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .exBlock {
+            padding: 10px 12px;
+            border-radius: 9px;
+            background: #121e38;
+            border-left: 3px solid var(--border);
+        }
+
+        .exBlock.steps {
+            border-left-color: var(--accent2);
+        }
+
+        .exBlock.think {
+            border-left-color: var(--info);
+        }
+
+        .exBlock.quick {
+            border-left-color: var(--accent);
+            background: color-mix(in srgb, var(--accent) 8%, #121e38);
+        }
+
+        .exTitle {
+            font-weight: 800;
+            font-size: 13px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .exBlock.steps .exTitle { color: var(--accent2); }
+        .exBlock.think .exTitle { color: var(--info); }
+        .exBlock.quick .exTitle { color: var(--accent); }
+
+        .exBody {
+            color: #d6e0f5;
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+
+        /* Placeholder for future subjects */
+        .comingSoon {
+            background: var(--panel);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 40px 24px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .comingSoon h2 {
+            color: var(--text);
+            margin: 0 0 8px;
+        }
+
+        /* Answer Key */
+        .answerKey {
+            max-width: 960px;
+            margin: 24px auto 30px;
+            padding: 20px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .answerKey h2 {
+            font-size: 17px;
+            margin-top: 0;
+        }
+
+        .keyGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+            gap: 6px;
+            font-size: 13px;
+        }
+
+        .keyGrid div {
+            background: var(--panel2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 5px 4px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .keyGrid b {
+            color: var(--accent2);
+        }
+
+        footer {
+            max-width: 960px;
+            margin: 20px auto 10px;
+            padding: 0 20px;
+            color: var(--muted);
+            font-size: 12.5px;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media print {
+            .statBar, .toolbar, .subjectTabs {
+                display: none !important;
+            }
+            body {
+                background: white;
+                color: black;
+            }
+            .card {
+                break-inside: avoid;
+                border-color: #ccc;
+                background: white;
+            }
+            .seriesItem {
+                background: #f5f5f5;
+                color: black;
+                border-color: #ccc;
+            }
+            .explain {
+                display: block !important;
+                background: #f8fafc;
+                color: #111;
+            }
+            .exBlock {
+                background: white;
+                border-color: #999;
+            }
+            .exBody {
+                color: #222;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="eyebrow">คลังฝึกสอบ ก.พ. ปี 2570 · ไฟล์เดียวครบทุกวิชา</div>
+        <h1>ข้อสอบจำลอง ก.พ. ปี 70 (อนุกรม · อังกฤษ · กฎหมาย)</h1>
+        <p class="sub">ฝึกจับเวลาจริง พร้อมเฉลยครบ 3 มิติ: <b>วิธีทำทีละขั้น</b> · <b>ลำดับการคิด</b> · <b>เทคนิคคิดแบบรวดเร็ว</b> เพื่อประหยัดเวลาในห้องสอบ</p>
+        <div class="notice">
+            💡 <b>หมายเหตุ:</b> ชุดนี้เป็นข้อสอบฝึกฝนแนวอนุกรม ก.พ. ครอบคลุม 6 รูปแบบที่ออกสอบบ่อย (100 ข้อ) — เมื่อพร้อมเพิ่มไฟล์ <b>ภาษาอังกฤษ</b> และ <b>กฎหมาย</b> สามารถใส่เพิ่มต่อในไฟล์นี้ได้ทันทีครับ
+        </div>
+    </header>
+
+    <!-- Subject Tabs -->
+    <div class="subjectTabs">
+        <button class="subjectTab active" data-subject="series">
+            🔢 อนุกรม <span class="badge" id="badge-series">100 ข้อ</span>
+        </button>
+        <button class="subjectTab" data-subject="english">
+            🇬🇧 ภาษาอังกฤษ <span class="badge soon">เร็ว ๆ นี้</span>
+        </button>
+        <button class="subjectTab" data-subject="law">
+            ⚖️ กฎหมาย <span class="badge soon">เร็ว ๆ นี้</span>
+        </button>
+    </div>
+
+    <!-- Category Filter Toolbar -->
+    <div class="toolbar" id="filterToolbar"></div>
+
+    <!-- Sticky Stat & Timer Bar -->
+    <div class="statBar" id="statBar">
+        <div class="statRow">
+            <div class="statItem">ตอบแล้ว <b id="answeredCount">0</b>/<span id="totalCount">100</span></div>
+            <div class="progressWrap">
+                <div class="progressFill" id="progressFill"></div>
+            </div>
+            <div class="statItem">ถูก <b id="correctCount" style="color:var(--accent2)">0</b> · ผิด <b id="wrongCount" style="color:var(--danger)">0</b></div>
+            <button class="actionBtn small" id="revealAllBtn">แสดงเฉลยทั้งหมด</button>
+            <button class="actionBtn secondary small" id="resetBtn">เริ่มทำใหม่</button>
+        </div>
+
+        <div class="timerBar">
+            <span style="font-size:13px;color:var(--muted);font-weight:700;">⏱ เวลา:</span>
+            <span class="timerDisplay" id="timerDisplay">00:00</span>
+            <select class="timerSelect" id="timerMode" title="เลือกโหมดจับเวลา">
+                <option value="up">จับเวลาเดินหน้า</option>
+                <option value="15">ถอยหลัง 15 นาที</option>
+                <option value="20">ถอยหลัง 20 นาที</option>
+                <option value="25">ถอยหลัง 25 นาที</option>
+                <option value="30">ถอยหลัง 30 นาที</option>
+            </select>
+            <button class="actionBtn green small" id="timerStartBtn">เริ่มจับเวลา</button>
+            <button class="actionBtn secondary small" id="timerResetBtn">รีเซ็ตเวลา</button>
+            <span class="avgTime">เฉลี่ยต่อข้อ: <b id="avgTimeDisplay">-</b></span>
+        </div>
+    </div>
+
+    <main id="quizContainer"></main>
+
+    <div class="answerKey" id="answerKeyBox">
+        <h2>ตารางเฉลยสรุป (Answer Key)</h2>
+        <div class="keyGrid" id="keyGrid"></div>
+    </div>
+
+    <footer>
+        จัดทำเพื่อฝึกฝนเตรียมสอบ ก.พ. ปี 2570 · รองรับการเพิ่มหมวดภาษาอังกฤษและกฎหมายในไฟล์เดียวกัน
+    </footer>
+
+    <script>
+        const letters = ["ก", "ข", "ค", "ง"];
+
+        const catColors = {
+            "ผลต่างหลายชั้น": "#38bdf8",
+            "สลับชุด": "#a78bfa",
+            "คูณ/รูปแบบผสม": "#f2b134",
+            "ยกกำลัง/พหุนาม": "#fb7185",
+            "ฟีโบนักชี/รวมพจน์": "#3ecf8e",
+            "เศษส่วน": "#fb923c"
+        };
+
+        // โครงสร้างข้อสอบแยกตามวิชา (พร้อมเพิ่ม english และ law ในไฟล์เดียวกัน)
+        const examBank = {
+            series: [
+                {
+                    cat: "ผลต่างหลายชั้น",
+                    series: ["3", "7", "13", "21", "31", "?"],
+                    options: ["41", "42", "43", "45"],
+                    correct: 2,
+                    steps: "หาผลต่างระหว่างพจน์ติดกัน:<br>7 - 3 = <b>+4</b><br>13 - 7 = <b>+6</b><br>21 - 13 = <b>+8</b><br>31 - 21 = <b>+10</b><br>ผลต่างเพิ่มทีละ +2 ดังนั้นตัวถัดไปต้องบวก <b>+12</b> → 31 + 12 = <b>43</b>",
+                    think: "เลขค่อย ๆ เพิ่มขึ้นไม่ก้าวกระโดด (3 → 31) ให้เริ่มจากการ <b>ลบหาผลต่างชั้นที่ 1</b> ก่อนเสมอ จะเห็นแพตเทิร์นเลขคู่ 4, 6, 8, 10 ชัดเจน",
+                    quick: "มองปุ๊บเห็น 4, 6, 8, 10 → บวก 12 ต่อท้าย 31 ได้เลย (31 + 12 = 43) ใช้เวลาไม่เกิน 5 วินาที"
+                },
+                {
+                    cat: "ผลต่างหลายชั้น",
+                    series: ["5", "6", "9", "14", "21", "?"],
+                    options: ["28", "29", "30", "32"],
+                    correct: 2,
+                    steps: "ผลต่างระหว่างพจน์:<br>6 - 5 = <b>+1</b><br>9 - 6 = <b>+3</b><br>14 - 9 = <b>+5</b><br>21 - 14 = <b>+7</b><br>ผลต่างเป็นเลขคี่เรียงกัน ดังนั้นถัดไปคือ <b>+9</b> → 21 + 9 = <b>30</b>",
+                    think: "ตัวเลขเพิ่มทีละน้อยและคงที่ ลองหาผลต่างชั้นแรกจะเจอชุดเลขคี่ 1, 3, 5, 7 ทันที",
+                    quick: "จำไว้เลยว่า <b>ผลต่างเป็นเลขคี่ = เกี่ยวกับกำลังสอง</b> (n² + 5): 5=0²+5, 6=1²+5, 9=2²+5, 14=3²+5, 21=4²+5 → 5²+5 = <b>30</b>"
+                },
+                {
+                    cat: "ผลต่างหลายชั้น",
+                    series: ["2", "5", "11", "20", "32", "?"],
+                    options: ["45", "46", "47", "48"],
+                    correct: 2,
+                    steps: "ผลต่างชั้นที่ 1:<br>5 - 2 = <b>+3</b><br>11 - 5 = <b>+6</b><br>20 - 11 = <b>+9</b><br>32 - 20 = <b>+12</b><br>ผลต่างเป็นสูตรคูณแม่ 3 ดังนั้นถัดไปคือ <b>+15</b> → 32 + 15 = <b>47</b>",
+                    think: "ลองลบทีละคู่: 3, 6, 9, 12 เห็นได้ทันทีว่าเป็นพหุคูณของ 3 (+3 ทุกขั้น)",
+                    quick: "3, 6, 9, 12 → ตัวต่อไปบวก 15 จบในใจ: 32 + 15 = <b>47</b>"
+                },
+                {
+                    cat: "ผลต่างหลายชั้น",
+                    series: ["1", "3", "9", "20", "37", "?"],
+                    options: ["58", "60", "61", "64"],
+                    correct: 2,
+                    steps: "ผลต่างชั้นที่ 1: <b>2, 6, 11, 17</b> (ยังไม่คงที่)<br>ผลต่างชั้นที่ 2: 6-2=<b>4</b>, 11-6=<b>5</b>, 17-11=<b>6</b><br>ดังนั้นผลต่างชั้นที่ 2 ถัดไป = <b>7</b><br>ผลต่างชั้นที่ 1 ถัดไป = 17 + 7 = <b>24</b><br>คำตอบ = 37 + 24 = <b>61</b>",
+                    think: "ข้อนี้เป็น <b>อนุกรมตีแฉก 3 ชั้น</b> ยอดฮิตของ ก.พ. ถ้าชั้นแรกลบแล้วยังดูไม่ลงตัว อย่าเพิ่งยอมแพ้ ให้ลบซ้ำลงไปอีกชั้น",
+                    quick: "เขียนผลต่างเรียงเป็นสามเหลี่ยมใต้โจทย์:<br>ชั้น 1: 2, 6, 11, 17 → <b>24</b><br>ชั้น 2: 4, 5, 6 → <b>7</b><br>แล้วบวกทแยงขวาขึ้นบน: 17+7=24, 37+24=<b>61</b>"
+                },
+                {
+                    cat: "ผลต่างหลายชั้น",
+                    series: ["100", "95", "85", "70", "50", "?"],
+                    options: ["20", "25", "30", "35"],
+                    correct: 1,
+                    steps: "หาผลต่าง (ลดลง):<br>95 - 100 = <b>-5</b><br>85 - 95 = <b>-10</b><br>70 - 85 = <b>-15</b><br>50 - 70 = <b>-20</b><br>ลบเพิ่มทีละ 5 ดังนั้นถัดไปคือ <b>-25</b> → 50 - 25 = <b>25</b>",
+                    think: "อนุกรมลดลงเรื่อย ๆ ไม่เร็วเกินไป (ไม่ถึงขั้นหารครึ่ง) ให้คิดเป็นลบสะสมทันที",
+                    quick: "เห็นลงท้าย 0 กับ 5 แม่ 5 แน่นอน: -5, -10, -15, -20, <b>-25</b> → 50 - 25 = <b>25</b>"
+                },
+                {
+                    cat: "ผลต่างหลายชั้น",
+                    series: ["4", "6", "12", "24", "44", "?"],
+                    options: ["70", "72", "74", "78"],
+                    correct: 2,
+                    steps: "ผลต่างชั้นที่ 1: <b>2, 6, 12, 20</b><br>ผลต่างชั้นที่ 2: <b>4, 6, 8</b> (เพิ่มทีละ +2)<br>ผลต่างชั้นที่ 2 ถัดไป = <b>10</b><br>ผลต่างชั้นที่ 1 ถัดไป = 20 + 10 = <b>30</b><br>คำตอบ = 44 + 30 = <b>74</b>",
+                    think: "พอลบชั้นที่ 1 ได้ 2, 6, 12, 20 ซึ่งเป็นตัวเลขคุ้นตา (เพิ่มทีละ 4, 6, 8) สามารถจับได้ทันทีว่าต้องลงชั้นที่ 2",
+                    quick: "ดูเฉพาะผลต่าง: 2, 6, 12, 20 → <b>30</b> (1×2, 2×3, 3×4, 4×5, <b>5×6</b>) → 44 + 30 = <b>74</b>"
+                },
+                {
+                    cat: "สลับชุด",
+                    series: ["2", "10", "4", "15", "6", "20", "8", "?"],
+                    options: ["22", "24", "25", "30"],
+                    correct: 2,
+                    steps: "แยกเป็น 2 ชุดสลับกัน:<br>• ตำแหน่งคี่ (1,3,5,7): 2, 4, 6, 8 (<b>+2</b>)<br>• ตำแหน่งคู่ (2,4,6,8): 10, 15, 20, ? (<b>+5</b>)<br>ตำแหน่ง ? เป็นตำแหน่งที่ 8 (คู่) → 20 + 5 = <b>25</b>",
+                    think: "เห็นเลขมี <b>จำนวนพจน์เยอะ (7-8 ตัว)</b> และ <b>กระโดดขึ้น-ลง</b> (10 ไป 4 ไป 15 ไป 6) เป็นสัญญาณชัดเจนว่าเป็นอนุกรมสลับชุด",
+                    quick: "ขีดเส้นเชื่อมข้ามตัวทันที: ดูเฉพาะตำแหน่งที่ ? อยู่ (ตัวที่ 2,4,6,8) → 10, 15, 20 → <b>25</b> (ไม่ต้องเสียเวลาคิดชุดคี่)"
+                },
+                {
+                    cat: "สลับชุด",
+                    series: ["3", "9", "6", "18", "9", "36", "12", "?"],
+                    options: ["48", "54", "60", "72"],
+                    correct: 3,
+                    steps: "แยกเป็น 2 ชุดสลับกัน:<br>• ตำแหน่งคี่: 3, 6, 9, 12 (<b>+3</b>)<br>• ตำแหน่งคู่: 9, 18, 36, ? (<b>×2</b>)<br>ดังนั้น ? = 36 × 2 = <b>72</b>",
+                    think: "สังเกตว่าเลขขึ้นลงสลับกันชัดมาก 9→6, 18→9, 36→12 แปลว่ามี 2 ชุดที่อัตราการโตต่างกัน (ชุดหนึ่งบวก อีกชุดคูณ)",
+                    quick: "จับตำแหน่งที่ ? ตรง ๆ เลย: 9 → 18 → 36 → <b>72</b> (คูณ 2 ไปเรื่อย ๆ)"
+                },
+                {
+                    cat: "สลับชุด",
+                    series: ["1", "10", "3", "9", "6", "7", "10", "4", "?"],
+                    options: ["13", "14", "15", "16"],
+                    correct: 2,
+                    steps: "แยกเป็น 2 ชุดสลับกัน:<br>• ตำแหน่งคี่ (1,3,5,7,9): 1, 3, 6, 10, ? → ผลต่าง <b>+2, +3, +4, +5</b> → 10 + 5 = <b>15</b><br>• ตำแหน่งคู่ (2,4,6,8): 10, 9, 7, 4 → ผลต่าง -1, -2, -3",
+                    think: "พอเป็นอนุกรมสลับชุดแล้ว แต่ละชุดอาจไม่เป็น +2 หรือ +5 คงที่ แต่อาจเป็นผลต่างเพิ่มขึ้น (+2, +3, +4) ก็ได้",
+                    quick: "ดูเฉพาะชุดตำแหน่งคี่ที่ลงท้ายด้วย ?: 1, 3, 6, 10 → <b>15</b> (เลขสามเหลี่ยมยอดฮิตที่ ก.พ. ออกบ่อยมาก!)"
+                },
+                {
+                    cat: "สลับชุด",
+                    series: ["1", "10", "100", "2", "12", "95", "3", "14", "90", "4", "?"],
+                    options: ["15", "16", "18", "85"],
+                    correct: 1,
+                    steps: "มีพจน์มากถึง 10 ตัว ให้ลองแยกเป็น <b>3 ชุดสลับกัน</b>:<br>• ชุดที่ 1 (ตัวที่ 1,4,7,10): 1, 2, 3, 4 (<b>+1</b>)<br>• ชุดที่ 2 (ตัวที่ 2,5,8,11): 10, 12, 14, ? (<b>+2</b>)<br>• ชุดที่ 3 (ตัวที่ 3,6,9): 100, 95, 90 (<b>-5</b>)<br>ตำแหน่ง ? คือตัวที่ 11 (ชุดที่ 2) → 14 + 2 = <b>16</b>",
+                    think: "ถ้าเจอโจทย์ยาวมาก ๆ (9-12 ตัว) และมีขนาดเลข 3 ระดับต่างกัน (หลักหน่วย, หลักสิบ, หลักร้อย) ให้ลองแยก <b>3 ชุด</b> ทันที",
+                    quick: "จับคู่ที่ ? ถอยหลังทีละ 3 ช่อง: ตัวที่ 11 ← ตัวที่ 8 (14) ← ตัวที่ 5 (12) ← ตัวที่ 2 (10) → <b>16</b>"
+                },
+                {
+                    cat: "คูณ/รูปแบบผสม",
+                    series: ["3", "6", "12", "24", "48", "?"],
+                    options: ["72", "84", "96", "108"],
+                    correct: 2,
+                    steps: "อัตราส่วนระหว่างพจน์:<br>6 ÷ 3 = <b>×2</b><br>12 ÷ 6 = <b>×2</b><br>24 ÷ 12 = <b>×2</b><br>48 ÷ 24 = <b>×2</b><br>ดังนั้น ? = 48 × 2 = <b>96</b>",
+                    think: "เลขเพิ่มเป็นเท่าตัวเรื่อย ๆ เป็นอนุกรมเรขาคณิตพื้นฐานที่มักใช้เป็นตัวเช็กความแม่นยำ",
+                    quick: "คูณ 2 ในใจทันที: 48 × 2 = <b>96</b> (อย่าพลาดรีบตอบ 72!)"
+                },
+                {
+                    cat: "คูณ/รูปแบบผสม",
+                    series: ["2", "5", "11", "23", "47", "?"],
+                    options: ["93", "94", "95", "96"],
+                    correct: 2,
+                    steps: "สังเกตว่าแต่ละตัวเกือบเป็น 2 เท่าของตัวก่อนหน้า:<br>2 × 2 + 1 = 5<br>5 × 2 + 1 = 11<br>11 × 2 + 1 = 23<br>23 × 2 + 1 = 47<br>ดังนั้น ? = 47 × 2 + 1 = 94 + 1 = <b>95</b>",
+                    think: "เลขโตเร็วประมาณ <b>2 เท่า</b> แต่ไม่ใช่คูณ 2 ลงตัวเป๊ะ ให้ลองสูตร <b>(×2 + k)</b> หรือ <b>(×2 - k)</b>",
+                    quick: "เช็กหลักหน่วยพอ! 7 × 2 + 1 = 15 → ลงท้ายด้วย <b>5</b> มีช้อยส์เดียวคือ <b>95</b>!"
+                },
+                {
+                    cat: "คูณ/รูปแบบผสม",
+                    series: ["3", "7", "22", "89", "?"],
+                    options: ["357", "445", "446", "450"],
+                    correct: 2,
+                    steps: "หาตัวคูณที่ใกล้เคียงแล้วดูเศษที่บวกเพิ่ม:<br>3 × <b>2</b> + 1 = 7<br>7 × <b>3</b> + 1 = 22<br>22 × <b>4</b> + 1 = 89<br>ดังนั้นตัวถัดไปคือ 89 × <b>5</b> + 1 = 445 + 1 = <b>446</b>",
+                    think: "เลขโตเร็วขึ้นเรื่อย ๆ แบบเร่งความเร็ว (22 ไป 89 ประมาณ 4 เท่า, 7 ไป 22 ประมาณ 3 เท่า) แปลว่าตัวคูณเพิ่มขึ้นทีละ 1",
+                    quick: "ดูหลักหน่วย: 9 × 5 + 1 = 46 → ลงท้าย <b>6</b> ตอบ <b>446</b> ได้เลยไม่ต้องคูณเลขใหญ่!"
+                },
+                {
+                    cat: "คูณ/รูปแบบผสม",
+                    series: ["480", "240", "80", "20", "?"],
+                    options: ["2", "4", "5", "10"],
+                    correct: 1,
+                    steps: "เลขลดลงเร็วมาก ให้ดูการหาร:<br>480 ÷ <b>2</b> = 240<br>240 ÷ <b>3</b> = 80<br>80 ÷ <b>4</b> = 20<br>ดังนั้น ? = 20 ÷ <b>5</b> = <b>4</b>",
+                    think: "อนุกรมลดลงฮวบฮาบ (480 → 20) ให้คิดถึงการหารทันที หรือมองย้อนกลับจากขวาไปซ้ายเป็นคูณ (20×4=80, 80×3=240, 240×2=480)",
+                    quick: "อ่านย้อนกลับจากขวาไปซ้ายง่ายกว่า: ×2, ×3, ×4, <b>×5</b> → อะไรคูณ 5 ได้ 20? คำตอบคือ <b>4</b>"
+                },
+                {
+                    cat: "คูณ/รูปแบบผสม",
+                    series: ["1", "3", "10", "41", "?"],
+                    options: ["165", "205", "206", "210"],
+                    correct: 2,
+                    steps: "รูปแบบตัวคูณเพิ่มขึ้นทีละ 1 แล้วบวก 1:<br>1 × <b>2</b> + 1 = 3<br>3 × <b>3</b> + 1 = 10<br>10 × <b>4</b> + 1 = 41<br>ดังนั้น ? = 41 × <b>5</b> + 1 = 205 + 1 = <b>206</b>",
+                    think: "10 → 41 คือประมาณ ×4 (+1) พอเช็กย้อน 3 → 10 ก็คือ ×3 (+1) และ 1 → 3 ก็คือ ×2 (+1) ลงตัวพอดี",
+                    quick: "41 × 5 + 1 = 205 + 1 = <b>206</b> (เทคนิคคูณ 5: เอาเลขมาหาร 2 แล้วเติม 0 → 410/2=205)"
+                },
+                {
+                    cat: "คูณ/รูปแบบผสม",
+                    series: ["2", "4", "12", "48", "240", "?"],
+                    options: ["960", "1,200", "1,440", "1,680"],
+                    correct: 2,
+                    steps: "อัตราส่วนการคูณเพิ่มขึ้นทีละ 1:<br>2 × <b>2</b> = 4<br>4 × <b>3</b> = 12<br>12 × <b>4</b> = 48<br>48 × <b>5</b> = 240<br>ดังนั้น ? = 240 × <b>6</b> = <b>1,440</b>",
+                    think: "เลขทุกตัวหารกันลงตัวเป๊ะ แค่ดูว่าคูณเท่าไร: 2, 3, 4, 5 → ถัดไปต้องเป็น 6",
+                    quick: "แยก 240 × 6 = (200×6) + (40×6) = 1,200 + 240 = <b>1,440</b>"
+                },
+                {
+                    cat: "ยกกำลัง/พหุนาม",
+                    series: ["2", "5", "10", "17", "26", "?"],
+                    options: ["35", "36", "37", "38"],
+                    correct: 2,
+                    steps: "รูปแบบ <b>n² + 1</b>:<br>1² + 1 = 2<br>2² + 1 = 5<br>3² + 1 = 10<br>4² + 1 = 17<br>5² + 1 = 26<br>ดังนั้น ? = 6² + 1 = 36 + 1 = <b>37</b>",
+                    think: "สังเกตว่าเลขทุกตัว <b>มากกว่ากำลังสองสมบูรณ์อยู่ 1</b> (1, 4, 9, 16, 25 → 2, 5, 10, 17, 26)",
+                    quick: "เจอชุด 2, 5, 10, 17, 26 จำได้เลยว่า <b>n² + 1</b> → ตัวที่ 6 = 36 + 1 = <b>37</b> (หรือดูผลต่าง +3,+5,+7,+9,+11)"
+                },
+                {
+                    cat: "ยกกำลัง/พหุนาม",
+                    series: ["0", "7", "26", "63", "124", "?"],
+                    options: ["195", "215", "216", "217"],
+                    correct: 1,
+                    steps: "รูปแบบ <b>n³ - 1</b>:<br>1³ - 1 = 0<br>2³ - 1 = 7<br>3³ - 1 = 26<br>4³ - 1 = 63<br>5³ - 1 = 124<br>ดังนั้น ? = 6³ - 1 = 216 - 1 = <b>215</b>",
+                    think: "ต้องท่อง <b>กำลังสาม 1³–10³</b> ให้ขึ้นใจ: 1, 8, 27, 64, 125, 216 เห็น 7, 26, 63, 124 ต้องเอะใจทันทีว่าทุกตัวขาดอีก 1 จะครบกำลังสาม!",
+                    quick: "บวก 1 ในใจทั้งแถวจะได้ 1, 8, 27, 64, 125 → ถัดไป <b>216</b> → ลบ 1 คืนได้ <b>215</b>"
+                },
+                {
+                    cat: "ยกกำลัง/พหุนาม",
+                    series: ["3", "10", "29", "66", "127", "?"],
+                    options: ["214", "216", "218", "220"],
+                    correct: 2,
+                    steps: "รูปแบบ <b>n³ + 2</b>:<br>1³ + 2 = 3<br>2³ + 2 = 10<br>3³ + 2 = 29<br>4³ + 2 = 66<br>5³ + 2 = 127<br>ดังนั้น ? = 6³ + 2 = 216 + 2 = <b>218</b>",
+                    think: "เลขโตเร็วระดับร้อยตั้งแต่พจน์ที่ 5 (127 ใกล้ 5³=125 และ 66 ใกล้ 4³=64) แปลว่าต้องเกี่ยวข้องกับ n³",
+                    quick: "ลบ 2 ในใจทั้งแถว: 1, 8, 27, 64, 125 → <b>216</b> → บวก 2 คืนได้ <b>218</b>"
+                },
+                {
+                    cat: "ยกกำลัง/พหุนาม",
+                    series: ["2", "6", "12", "20", "30", "42", "?"],
+                    options: ["52", "54", "56", "58"],
+                    correct: 2,
+                    steps: "รูปแบบ <b>n(n + 1)</b>:<br>1 × 2 = 2<br>2 × 3 = 6<br>3 × 4 = 12<br>4 × 5 = 20<br>5 × 6 = 30<br>6 × 7 = 42<br>ดังนั้น ? = 7 × 8 = <b>56</b>",
+                    think: "ชุดเลข 2, 6, 12, 20, 30, 42 เป็น <b>อนุกรมคลาสสิก</b> ที่โผล่บ่อยทั้งเป็นตัวโจทย์และเป็นผลต่างชั้นที่ 1 ของข้ออื่น",
+                    quick: "มองผลต่างได้ +4, +6, +8, +10, +12 → ถัดไป <b>+14</b> → 42 + 14 = <b>56</b> (หรือ 7×8 = 56)"
+                },
+                {
+                    cat: "ฟีโบนักชี/รวมพจน์",
+                    series: ["2", "3", "5", "8", "13", "21", "?"],
+                    options: ["31", "33", "34", "36"],
+                    correct: 2,
+                    steps: "พจน์ถัดไป = <b>ผลบวกของ 2 พจน์ก่อนหน้า</b>:<br>2 + 3 = 5<br>3 + 5 = 8<br>5 + 8 = 13<br>8 + 13 = 21<br>ดังนั้น ? = 13 + 21 = <b>34</b>",
+                    think: "ลองลบผลต่างดูจะได้ 1, 2, 3, 5, 8 ซึ่งหน้าตาเหมือนตัวโจทย์เอง! นี่คือเอกลักษณ์ของ <b>อนุกรมฟีโบนักชี</b>",
+                    quick: "จับ 2 ตัวสุดท้ายบวกกันทันที: 13 + 21 = <b>34</b>"
+                },
+                {
+                    cat: "ฟีโบนักชี/รวมพจน์",
+                    series: ["1", "2", "4", "7", "13", "24", "44", "?"],
+                    options: ["75", "78", "81", "84"],
+                    correct: 2,
+                    steps: "พจน์ถัดไป = <b>ผลบวกของ 3 พจน์ก่อนหน้า</b> (อนุกรมสะสม 3 ตัว):<br>1 + 2 + 4 = 7<br>2 + 4 + 7 = 13<br>4 + 7 + 13 = 24<br>7 + 13 + 24 = 44<br>ดังนั้น ? = 13 + 24 + 44 = <b>81</b>",
+                    think: "หากหาผลต่างชั้น 1, 2 แล้วยังไม่นิ่ง และลองบวก 2 ตัวหน้าแล้วยังไม่เท่า (4+7=11 แต่โจทย์เป็น 13) ให้ลอง <b>บวก 3 ตัวหน้า</b>!",
+                    quick: "เช็กหลักหน่วย: 3 + 4 + 4 = 11 → ลงท้าย <b>1</b> มีช้อยส์เดียวคือ <b>81</b>!"
+                },
+                {
+                    cat: "ฟีโบนักชี/รวมพจน์",
+                    series: ["1", "3", "4", "7", "11", "18", "?"],
+                    options: ["27", "28", "29", "30"],
+                    correct: 2,
+                    steps: "อนุกรมบวก 2 พจน์ก่อนหน้า (Lucas Sequence):<br>1 + 3 = 4<br>3 + 4 = 7<br>4 + 7 = 11<br>7 + 11 = 18<br>ดังนั้น ? = 11 + 18 = <b>29</b>",
+                    think: "เช็กเร็ว ๆ คู่แรก 1+3=4 ตรงเป๊ะ คู่ที่สอง 3+4=7 ตรงเป๊ะ → เป็นฟีโบนักชีรูปแบบเริ่มด้วย 1, 3",
+                    quick: "บวก 2 ตัวท้ายได้เลย: 11 + 18 = <b>29</b>"
+                },
+                {
+                    cat: "เศษส่วน",
+                    series: ["1/2", "2/3", "4/5", "7/8", "11/12", "?"],
+                    options: ["15/16", "16/17", "16/18", "17/18"],
+                    correct: 1,
+                    steps: "แยกคิด <b>เศษ</b> และ <b>ส่วน</b> ออกจากกัน:<br>• ตัวเศษ: 1, 2, 4, 7, 11 → ผลต่าง <b>+1, +2, +3, +4</b> → ถัดไป +5 → 11 + 5 = <b>16</b><br>• ตัวส่วน: สังเกตว่าตัวส่วน = <b>เศษ + 1</b> เสมอ (1→2, 2→3, 4→5, 7→8, 11→12) → ดังนั้นส่วน = 16 + 1 = <b>17</b><br>คำตอบ = <b>16/17</b>",
+                    think: "อนุกรมเศษส่วน ก.พ. <b>ห้ามแปลงเป็นทศนิยม</b> ให้แยกคิดแถวบน (เศษ) กับแถวล่าง (ส่วน) หรือดูความสัมพันธ์ระหว่างเศษกับส่วน",
+                    quick: "เห็นชัดว่าทุกตัว <b>ส่วนมากกว่าเศษอยู่ 1</b> → ตัดช้อยส์ 16/18 ทิ้งได้ เหลือแค่ดูตัวเศษ: 11 + 5 = 16 ตอบ <b>16/17</b>"
+                },
+                {
+                    cat: "เศษส่วน",
+                    series: ["2/3", "3/5", "5/9", "7/15", "11/23", "?"],
+                    options: ["13/31", "13/33", "15/33", "17/35"],
+                    correct: 1,
+                    steps: "แยกคิด <b>เศษ</b> และ <b>ส่วน</b>:<br>• ตัวเศษ: 2, 3, 5, 7, 11 → เป็นชุด <b>จำนวนเฉพาะ</b> เรียงกัน ตัวถัดไปคือ <b>13</b><br>• ตัวส่วน: 3, 5, 9, 15, 23 → ผลต่าง <b>+2, +4, +6, +8</b> → ถัดไป +10 → 23 + 10 = <b>33</b><br>คำตอบ = <b>13/33</b>",
+                    think: "ระวังกับดัก! ตัวเศษมีทั้ง 2, 3, 5, 7, 11 ซึ่งไม่ใช่เลขคี่ล้วนเพราะเริ่มที่ 2 — นี่คือ <b>จำนวนเฉพาะ</b> ที่ ก.พ. ชอบเอามาหลอก",
+                    quick: "รู้ว่าเศษต้องเป็นจำนวนเฉพาะ <b>13</b> ก็ตัดช้อยส์ ค, ง ได้ทันที แล้วบวกส่วน: 23 + 10 = 33 → <b>13/33</b>"
+                }
+,
+                {
+                    "cat": "ผลต่างหลายชั้น",
+                    "series": [
+                                        "4",
+                                        "6",
+                                        "10",
+                                        "16",
+                                        "24",
+                                        "?"
+                    ],
+                    "options": [
+                                        "31",
+                                        "32",
+                                        "34",
+                                        "36"
+                    ],
+                    "correct": 2,
+                    "steps": "หาผลต่างชั้นที่ 1: <b>+2, +4, +6, +8</b><br>แนวโน้ม: ผลต่างเป็นเลขคู่เรียงกัน (+2, +4, +6, +8, +10)<br>ผลต่างชั้นที่ 2: <b>+2, +2, +2, +2</b><br>ดังนั้นผลต่างตัวถัดไปคือ <b>+10</b> → 24 (+10) = <b>34</b>",
+                    "think": "ตัวเลขเปลี่ยนแปลงอย่างต่อเนื่องไม่กระโดดข้ามชุด ให้เริ่มจากการ <b>ลบพจน์ติดกัน</b> เพื่อดูผลต่างชั้นที่ 1 ก่อน หากยังไม่คงที่ให้ลบชั้นที่ 2 ต่อ",
+                    "quick": "จับจังหวะผลต่างตัวสุดท้าย <b>+8 → +10</b> แล้วบวกลบกับ 24 ได้ <b>34</b> (เช็กหลักหน่วยลงท้ายด้วย <b>4</b>)"
+                },
+                {
+                    "cat": "ผลต่างหลายชั้น",
+                    "series": [
+                                        "1",
+                                        "4",
+                                        "9",
+                                        "16",
+                                        "25",
+                                        "?"
+                    ],
+                    "options": [
+                                        "33",
+                                        "36",
+                                        "39",
+                                        "40"
+                    ],
+                    "correct": 1,
+                    "steps": "หาผลต่างชั้นที่ 1: <b>+3, +5, +7, +9</b><br>แนวโน้ม: ผลต่างเป็นเลขคี่เรียงกัน (+3, +5, +7, +9, +11)<br>ผลต่างชั้นที่ 2: <b>+2, +2, +2, +2</b><br>ดังนั้นผลต่างตัวถัดไปคือ <b>+11</b> → 25 (+11) = <b>36</b>",
+                    "think": "ตัวเลขเปลี่ยนแปลงอย่างต่อเนื่องไม่กระโดดข้ามชุด ให้เริ่มจากการ <b>ลบพจน์ติดกัน</b> เพื่อดูผลต่างชั้นที่ 1 ก่อน หากยังไม่คงที่ให้ลบชั้นที่ 2 ต่อ",
+                    "quick": "จับจังหวะผลต่างตัวสุดท้าย <b>+9 → +11</b> แล้วบวกลบกับ 25 ได้ <b>36</b> (เช็กหลักหน่วยลงท้ายด้วย <b>6</b>)"
+                },
+                {
+                    "cat": "ผลต่างหลายชั้น",
+                    "series": [
+                                        "10",
+                                        "14",
+                                        "22",
+                                        "34",
+                                        "50",
+                                        "?"
+                    ],
+                    "options": [
+                                        "65",
+                                        "70",
+                                        "73",
+                                        "76"
+                    ],
+                    "correct": 1,
+                    "steps": "หาผลต่างชั้นที่ 1: <b>+4, +8, +12, +16</b><br>แนวโน้ม: ผลต่างเป็นพหุคูณของ 4 (+4, +8, +12, +16, +20)<br>ผลต่างชั้นที่ 2: <b>+4, +4, +4, +4</b><br>ดังนั้นผลต่างตัวถัดไปคือ <b>+20</b> → 50 (+20) = <b>70</b>",
+                    "think": "ตัวเลขเปลี่ยนแปลงอย่างต่อเนื่องไม่กระโดดข้ามชุด ให้เริ่มจากการ <b>ลบพจน์ติดกัน</b> เพื่อดูผลต่างชั้นที่ 1 ก่อน หากยังไม่คงที่ให้ลบชั้นที่ 2 ต่อ",
+                    "quick": "จับจังหวะผลต่างตัวสุดท้าย <b>+16 → +20</b> แล้วบวกลบกับ 50 ได้ <b>70</b> (เช็กหลักหน่วยลงท้ายด้วย <b>0</b>)"
+                },
+                {
+                    "cat": "ผลต่างหลายชั้น",
+                    "series": [
+                                        "7",
+                                        "12",
+                                        "22",
+                                        "37",
+                                        "57",
+                                        "?"
+                    ],
+                    "options": [
+                                        "77",
+                                        "82",
+                                        "88",
+                                        "92"
+                    ],
+                    "correct": 1,
+                    "steps": "หาผลต่างชั้นที่ 1: <b>+5, +10, +15, +20</b><br>แนวโน้ม: ผลต่างเป็นพหุคูณของ 5 (+5, +10, +15, +20, +25)<br>ผลต่างชั้นที่ 2: <b>+5, +5, +5, +5</b><br>ดังนั้นผลต่างตัวถัดไปคือ <b>+25</b> → 57 (+25) = <b>82</b>",
+                    "think": "ตัวเลขเปลี่ยนแปลงอย่างต่อเนื่องไม่กระโดดข้ามชุด ให้เริ่มจากการ <b>ลบพจน์ติดกัน</b> เพื่อดูผลต่างชั้นที่ 1 ก่อน หากยังไม่คงที่ให้ลบชั้นที่ 2 ต่อ",
+                    "quick": "จับจังหวะผลต่างตัวสุดท้าย <b>+20 → +25</b> แล้วบวกลบกับ 57 ได้ <b>82</b> (เช็กหลักหน่วยลงท้ายด้วย <b>2</b>)"
+                },
+                {
+                    "cat": "ผลต่างหลายชั้น",
+                    "series": [
+                                        "2",
+                                        "3",
+                                        "5",
+                                        "9",
+                                        "17",
+                                        "?"
+                    ],
+                    "options": [
+                                        "31",
+                                        "32",
+                                        "33",
+                                        "35"
+                    ],
+                    "correct": 2,
+                    "steps": "หาผลต่างชั้นที่ 1: <b>+1, +2, +4, +8</b><br>แนวโน้ม: ผลต่างคูณ 2 ทุกขั้น (+1, +2, +4, +8, +16)<br>ผลต่างชั้นที่ 2: <b>+1, +2, +4, +8</b><br>ดังนั้นผลต่างตัวถัดไปคือ <b>+16</b> → 17 (+16) = <b>33</b>",
+                    "think": "ตัวเลขเปลี่ยนแปลงอย่างต่อเนื่องไม่กระโดดข้ามชุด ให้เริ่มจากการ <b>ลบพจน์ติดกัน</b> เพื่อดูผลต่างชั้นที่ 1 ก่อน หากยังไม่คงที่ให้ลบชั้นที่ 2 ต่อ",
+                    "quick": "จับจังหวะผลต่างตัวสุดท้าย <b>+8 → +16</b> แล้วบวกลบกับ 17 ได้ <b>33</b> (เช็กหลักหน่วยลงท้ายด้วย <b>3</b>)"
+                },
+                {
+                    "cat": "ผลต่างหลายชั้น",
+                    "series": [
+                                        "5",
+                                        "7",
+                                        "13",
+                                        "31",
+                                        "85",
+                                        "?"
+                    ],
+                    "options": [
+                                        "237",
+                                        "242",
+                                        "247",
+                                        "257"
+                    ],
+                    "correct": 2,
+                    "steps": "หาผลต่างชั้นที่ 1: <b>+2, +6, +18, +54</b><br>แนวโน้ม: ผลต่างคูณ 3 ทุกขั้น (+2, +6, +18, +54, +162)<br>ผลต่างชั้นที่ 2: <b>+4, +12, +36, +108</b><br>ดังนั้นผลต่างตัวถัดไปคือ <b>+162</b> → 85 (+162) = <b>247</b>",
+                    "think": "ตัวเลขเปลี่ยนแปลงอย่างต่อเนื่องไม่กระโดดข้ามชุด ให้เริ่มจากการ <b>ลบพจน์ติดกัน</b> เพื่อดูผลต่างชั้นที่ 1 ก่อน หากยังไม่คงที่ให้ลบชั้นที่ 2 ต่อ",
+                    "quick": "จับจังหวะผลต่างตัวสุดท้าย <b>+54 → +162</b> แล้วบวกลบกับ 85 ได้ <b>247</b> (เช็กหลักหน่วยลงท้ายด้วย <b>7</b>)"
+                },
+                {
+                    "cat": "ผลต่างหลายชั้น",
+                    "series": [
+                                        "150",
+                                        "146",
+                                        "138",
+                                        "126",
+                                        "110",
+                                        "?"
+                    ],
+                    "options": [
+                                        "88",
+                                        "90",
+                                        "95",
+                                        "100"
+                    ],
+                    "correct": 1,
+                    "steps": "หาผลต่างชั้นที่ 1: <b>-4, -8, -12, -16</b><br>แนวโน้ม: ลดลงทีละ 4, 8, 12, 16, 20<br>ผลต่างชั้นที่ 2: <b>-4, -4, -4, -4</b><br>ดังนั้นผลต่างตัวถัดไปคือ <b>-20</b> → 110 (-20) = <b>90</b>",
+                    "think": "ตัวเลขเปลี่ยนแปลงอย่างต่อเนื่องไม่กระโดดข้ามชุด ให้เริ่มจากการ <b>ลบพจน์ติดกัน</b> เพื่อดูผลต่างชั้นที่ 1 ก่อน หากยังไม่คงที่ให้ลบชั้นที่ 2 ต่อ",
+                    "quick": "จับจังหวะผลต่างตัวสุดท้าย <b>-16 → -20</b> แล้วบวกลบกับ 110 ได้ <b>90</b> (เช็กหลักหน่วยลงท้ายด้วย <b>0</b>)"
+                },
+                {
+                    "cat": "ผลต่างหลายชั้น",
+                    "series": [
+                                        "200",
+                                        "197",
+                                        "191",
+                                        "182",
+                                        "170",
+                                        "?"
+                    ],
+                    "options": [
+                                        "150",
+                                        "153",
+                                        "155",
+                                        "167"
+                    ],
+                    "correct": 2,
+                    "steps": "หาผลต่างชั้นที่ 1: <b>-3, -6, -9, -12</b><br>แนวโน้ม: ลดลงเป็นพหุคูณของ 3 (-3, -6, -9, -12, -15)<br>ผลต่างชั้นที่ 2: <b>-3, -3, -3, -3</b><br>ดังนั้นผลต่างตัวถัดไปคือ <b>-15</b> → 170 (-15) = <b>155</b>",
+                    "think": "ตัวเลขเปลี่ยนแปลงอย่างต่อเนื่องไม่กระโดดข้ามชุด ให้เริ่มจากการ <b>ลบพจน์ติดกัน</b> เพื่อดูผลต่างชั้นที่ 1 ก่อน หากยังไม่คงที่ให้ลบชั้นที่ 2 ต่อ",
+                    "quick": "จับจังหวะผลต่างตัวสุดท้าย <b>-12 → -15</b> แล้วบวกลบกับ 170 ได้ <b>155</b> (เช็กหลักหน่วยลงท้ายด้วย <b>5</b>)"
+                },
+                {
+                    "cat": "ผลต่างหลายชั้น",
+                    "series": [
+                                        "8",
+                                        "9",
+                                        "13",
+                                        "22",
+                                        "38",
+                                        "?"
+                    ],
+                    "options": [
+                                        "63",
+                                        "65",
+                                        "67",
+                                        "68"
+                    ],
+                    "correct": 0,
+                    "steps": "หาผลต่างชั้นที่ 1: <b>+1, +4, +9, +16</b><br>แนวโน้ม: ผลต่างเป็นเลขกำลังสอง (1², 2², 3², 4², 5²)<br>ผลต่างชั้นที่ 2: <b>+3, +5, +7, +9</b><br>ดังนั้นผลต่างตัวถัดไปคือ <b>+25</b> → 38 (+25) = <b>63</b>",
+                    "think": "ตัวเลขเปลี่ยนแปลงอย่างต่อเนื่องไม่กระโดดข้ามชุด ให้เริ่มจากการ <b>ลบพจน์ติดกัน</b> เพื่อดูผลต่างชั้นที่ 1 ก่อน หากยังไม่คงที่ให้ลบชั้นที่ 2 ต่อ",
+                    "quick": "จับจังหวะผลต่างตัวสุดท้าย <b>+16 → +25</b> แล้วบวกลบกับ 38 ได้ <b>63</b> (เช็กหลักหน่วยลงท้ายด้วย <b>3</b>)"
+                },
+                {
+                    "cat": "ผลต่างหลายชั้น",
+                    "series": [
+                                        "12",
+                                        "15",
+                                        "19",
+                                        "25",
+                                        "34",
+                                        "?"
+                    ],
+                    "options": [
+                                        "42",
+                                        "47",
+                                        "51",
+                                        "52"
+                    ],
+                    "correct": 1,
+                    "steps": "หาผลต่างชั้นที่ 1: <b>+3, +4, +6, +9</b><br>แนวโน้ม: ผลต่างชั้นที่ 2 เพิ่มทีละ +1 (+1, +2, +3, +4)<br>ผลต่างชั้นที่ 2: <b>+1, +2, +3, +4</b><br>ดังนั้นผลต่างตัวถัดไปคือ <b>+13</b> → 34 (+13) = <b>47</b>",
+                    "think": "ตัวเลขเปลี่ยนแปลงอย่างต่อเนื่องไม่กระโดดข้ามชุด ให้เริ่มจากการ <b>ลบพจน์ติดกัน</b> เพื่อดูผลต่างชั้นที่ 1 ก่อน หากยังไม่คงที่ให้ลบชั้นที่ 2 ต่อ",
+                    "quick": "จับจังหวะผลต่างตัวสุดท้าย <b>+9 → +13</b> แล้วบวกลบกับ 34 ได้ <b>47</b> (เช็กหลักหน่วยลงท้ายด้วย <b>7</b>)"
+                },
+                {
+                    "cat": "ผลต่างหลายชั้น",
+                    "series": [
+                                        "2",
+                                        "4",
+                                        "9",
+                                        "19",
+                                        "36",
+                                        "?"
+                    ],
+                    "options": [
+                                        "60",
+                                        "62",
+                                        "67",
+                                        "68"
+                    ],
+                    "correct": 1,
+                    "steps": "หาผลต่างชั้นที่ 1: <b>+2, +5, +10, +17</b><br>แนวโน้ม: ผลต่างชั้นที่ 2 เป็นเลขคี่ (+3, +5, +7, +9)<br>ผลต่างชั้นที่ 2: <b>+3, +5, +7, +9</b><br>ดังนั้นผลต่างตัวถัดไปคือ <b>+26</b> → 36 (+26) = <b>62</b>",
+                    "think": "ตัวเลขเปลี่ยนแปลงอย่างต่อเนื่องไม่กระโดดข้ามชุด ให้เริ่มจากการ <b>ลบพจน์ติดกัน</b> เพื่อดูผลต่างชั้นที่ 1 ก่อน หากยังไม่คงที่ให้ลบชั้นที่ 2 ต่อ",
+                    "quick": "จับจังหวะผลต่างตัวสุดท้าย <b>+17 → +26</b> แล้วบวกลบกับ 36 ได้ <b>62</b> (เช็กหลักหน่วยลงท้ายด้วย <b>2</b>)"
+                },
+                {
+                    "cat": "ผลต่างหลายชั้น",
+                    "series": [
+                                        "6",
+                                        "10",
+                                        "17",
+                                        "28",
+                                        "44",
+                                        "?"
+                    ],
+                    "options": [
+                                        "66",
+                                        "69",
+                                        "72",
+                                        "76"
+                    ],
+                    "correct": 0,
+                    "steps": "หาผลต่างชั้นที่ 1: <b>+4, +7, +11, +16</b><br>แนวโน้ม: ผลต่างชั้นที่ 2 เพิ่มทีละ +1 (+3, +4, +5, +6)<br>ผลต่างชั้นที่ 2: <b>+3, +4, +5, +6</b><br>ดังนั้นผลต่างตัวถัดไปคือ <b>+22</b> → 44 (+22) = <b>66</b>",
+                    "think": "ตัวเลขเปลี่ยนแปลงอย่างต่อเนื่องไม่กระโดดข้ามชุด ให้เริ่มจากการ <b>ลบพจน์ติดกัน</b> เพื่อดูผลต่างชั้นที่ 1 ก่อน หากยังไม่คงที่ให้ลบชั้นที่ 2 ต่อ",
+                    "quick": "จับจังหวะผลต่างตัวสุดท้าย <b>+16 → +22</b> แล้วบวกลบกับ 44 ได้ <b>66</b> (เช็กหลักหน่วยลงท้ายด้วย <b>6</b>)"
+                },
+                {
+                    "cat": "ผลต่างหลายชั้น",
+                    "series": [
+                                        "3",
+                                        "8",
+                                        "16",
+                                        "28",
+                                        "45",
+                                        "?"
+                    ],
+                    "options": [
+                                        "68",
+                                        "70",
+                                        "71",
+                                        "73"
+                    ],
+                    "correct": 0,
+                    "steps": "หาผลต่างชั้นที่ 1: <b>+5, +8, +12, +17</b><br>แนวโน้ม: ผลต่างชั้นที่ 2 เพิ่มทีละ +1 (+3, +4, +5, +6)<br>ผลต่างชั้นที่ 2: <b>+3, +4, +5, +6</b><br>ดังนั้นผลต่างตัวถัดไปคือ <b>+23</b> → 45 (+23) = <b>68</b>",
+                    "think": "ตัวเลขเปลี่ยนแปลงอย่างต่อเนื่องไม่กระโดดข้ามชุด ให้เริ่มจากการ <b>ลบพจน์ติดกัน</b> เพื่อดูผลต่างชั้นที่ 1 ก่อน หากยังไม่คงที่ให้ลบชั้นที่ 2 ต่อ",
+                    "quick": "จับจังหวะผลต่างตัวสุดท้าย <b>+17 → +23</b> แล้วบวกลบกับ 45 ได้ <b>68</b> (เช็กหลักหน่วยลงท้ายด้วย <b>8</b>)"
+                },
+                {
+                    "cat": "ผลต่างหลายชั้น",
+                    "series": [
+                                        "50",
+                                        "48",
+                                        "43",
+                                        "34",
+                                        "20",
+                                        "?"
+                    ],
+                    "options": [
+                                        "0",
+                                        "2",
+                                        "3",
+                                        "4"
+                    ],
+                    "correct": 0,
+                    "steps": "หาผลต่างชั้นที่ 1: <b>-2, -5, -9, -14</b><br>แนวโน้ม: ผลต่างลดลงเรื่อย ๆ (-2, -5, -9, -14, -20)<br>ผลต่างชั้นที่ 2: <b>-3, -4, -5, -6</b><br>ดังนั้นผลต่างตัวถัดไปคือ <b>-20</b> → 20 (-20) = <b>0</b>",
+                    "think": "ตัวเลขเปลี่ยนแปลงอย่างต่อเนื่องไม่กระโดดข้ามชุด ให้เริ่มจากการ <b>ลบพจน์ติดกัน</b> เพื่อดูผลต่างชั้นที่ 1 ก่อน หากยังไม่คงที่ให้ลบชั้นที่ 2 ต่อ",
+                    "quick": "จับจังหวะผลต่างตัวสุดท้าย <b>-14 → -20</b> แล้วบวกลบกับ 20 ได้ <b>0</b> (เช็กหลักหน่วยลงท้ายด้วย <b>0</b>)"
+                },
+                {
+                    "cat": "สลับชุด",
+                    "series": [
+                                        "5",
+                                        "40",
+                                        "10",
+                                        "36",
+                                        "15",
+                                        "32",
+                                        "20",
+                                        "28",
+                                        "?"
+                    ],
+                    "options": [
+                                        "23",
+                                        "24",
+                                        "25",
+                                        "26"
+                    ],
+                    "correct": 2,
+                    "steps": "แยกเป็น 2 ชุดสลับกัน:<br>• ชุดตำแหน่งคี่: <b>5, 10, 15, 20</b> (+5 คงที่)<br>• ชุดตำแหน่งคู่: <b>40, 36, 32, 28</b> (-4 คงที่)<br>ตำแหน่ง ? อยู่ในตำแหน่งคี่ (1, 3, 5, ...) → คำตอบคือ <b>25</b>",
+                    "think": "สังเกตว่าพจน์ในโจทย์มีจำนวนมาก (8–9 ตัว) และตัวเลขสลับขึ้น-ลงไม่เป็นทิศทางเดียว ให้สันนิษฐานว่าเป็น <b>อนุกรม 2 ชุดสลับกัน</b>",
+                    "quick": "ขีดข้ามทีละ 1 ตัว ดูเฉพาะชุดที่มี ? (ตำแหน่งคี่ (1, 3, 5, ...)): <b>5, 10, 15, 20</b> → (+5 คงที่) → <b>25</b>"
+                },
+                {
+                    "cat": "สลับชุด",
+                    "series": [
+                                        "1",
+                                        "2",
+                                        "4",
+                                        "8",
+                                        "7",
+                                        "14",
+                                        "10",
+                                        "?"
+                    ],
+                    "options": [
+                                        "18",
+                                        "20",
+                                        "22",
+                                        "23"
+                    ],
+                    "correct": 1,
+                    "steps": "แยกเป็น 2 ชุดสลับกัน:<br>• ชุดตำแหน่งคี่: <b>1, 4, 7, 10</b> (+3 คงที่)<br>• ชุดตำแหน่งคู่: <b>2, 8, 14</b> (+6 คงที่)<br>ตำแหน่ง ? อยู่ในตำแหน่งคู่ (2, 4, 6, ...) → คำตอบคือ <b>20</b>",
+                    "think": "สังเกตว่าพจน์ในโจทย์มีจำนวนมาก (8–9 ตัว) และตัวเลขสลับขึ้น-ลงไม่เป็นทิศทางเดียว ให้สันนิษฐานว่าเป็น <b>อนุกรม 2 ชุดสลับกัน</b>",
+                    "quick": "ขีดข้ามทีละ 1 ตัว ดูเฉพาะชุดที่มี ? (ตำแหน่งคู่ (2, 4, 6, ...)): <b>2, 8, 14</b> → (+6 คงที่) → <b>20</b>"
+                },
+                {
+                    "cat": "สลับชุด",
+                    "series": [
+                                        "12",
+                                        "50",
+                                        "15",
+                                        "45",
+                                        "19",
+                                        "40",
+                                        "24",
+                                        "35",
+                                        "?"
+                    ],
+                    "options": [
+                                        "27",
+                                        "30",
+                                        "33",
+                                        "34"
+                    ],
+                    "correct": 1,
+                    "steps": "แยกเป็น 2 ชุดสลับกัน:<br>• ชุดตำแหน่งคี่: <b>12, 15, 19, 24</b> (+3, +4, +5, +6)<br>• ชุดตำแหน่งคู่: <b>50, 45, 40, 35</b> (-5 คงที่)<br>ตำแหน่ง ? อยู่ในตำแหน่งคี่ (1, 3, 5, ...) → คำตอบคือ <b>30</b>",
+                    "think": "สังเกตว่าพจน์ในโจทย์มีจำนวนมาก (8–9 ตัว) และตัวเลขสลับขึ้น-ลงไม่เป็นทิศทางเดียว ให้สันนิษฐานว่าเป็น <b>อนุกรม 2 ชุดสลับกัน</b>",
+                    "quick": "ขีดข้ามทีละ 1 ตัว ดูเฉพาะชุดที่มี ? (ตำแหน่งคี่ (1, 3, 5, ...)): <b>12, 15, 19, 24</b> → (+3, +4, +5, +6) → <b>30</b>"
+                },
+                {
+                    "cat": "สลับชุด",
+                    "series": [
+                                        "2",
+                                        "100",
+                                        "6",
+                                        "90",
+                                        "18",
+                                        "80",
+                                        "54",
+                                        "?"
+                    ],
+                    "options": [
+                                        "65",
+                                        "70",
+                                        "73",
+                                        "80"
+                    ],
+                    "correct": 1,
+                    "steps": "แยกเป็น 2 ชุดสลับกัน:<br>• ชุดตำแหน่งคี่: <b>2, 6, 18, 54</b> (×3 คงที่)<br>• ชุดตำแหน่งคู่: <b>100, 90, 80</b> (-10 คงที่)<br>ตำแหน่ง ? อยู่ในตำแหน่งคู่ (2, 4, 6, ...) → คำตอบคือ <b>70</b>",
+                    "think": "สังเกตว่าพจน์ในโจทย์มีจำนวนมาก (8–9 ตัว) และตัวเลขสลับขึ้น-ลงไม่เป็นทิศทางเดียว ให้สันนิษฐานว่าเป็น <b>อนุกรม 2 ชุดสลับกัน</b>",
+                    "quick": "ขีดข้ามทีละ 1 ตัว ดูเฉพาะชุดที่มี ? (ตำแหน่งคู่ (2, 4, 6, ...)): <b>100, 90, 80</b> → (-10 คงที่) → <b>70</b>"
+                },
+                {
+                    "cat": "สลับชุด",
+                    "series": [
+                                        "3",
+                                        "1",
+                                        "5",
+                                        "3",
+                                        "8",
+                                        "9",
+                                        "12",
+                                        "27",
+                                        "?"
+                    ],
+                    "options": [
+                                        "17",
+                                        "18",
+                                        "19",
+                                        "20"
+                    ],
+                    "correct": 0,
+                    "steps": "แยกเป็น 2 ชุดสลับกัน:<br>• ชุดตำแหน่งคี่: <b>3, 5, 8, 12</b> (+2, +3, +4, +5)<br>• ชุดตำแหน่งคู่: <b>1, 3, 9, 27</b> (×3 คงที่)<br>ตำแหน่ง ? อยู่ในตำแหน่งคี่ (1, 3, 5, ...) → คำตอบคือ <b>17</b>",
+                    "think": "สังเกตว่าพจน์ในโจทย์มีจำนวนมาก (8–9 ตัว) และตัวเลขสลับขึ้น-ลงไม่เป็นทิศทางเดียว ให้สันนิษฐานว่าเป็น <b>อนุกรม 2 ชุดสลับกัน</b>",
+                    "quick": "ขีดข้ามทีละ 1 ตัว ดูเฉพาะชุดที่มี ? (ตำแหน่งคี่ (1, 3, 5, ...)): <b>3, 5, 8, 12</b> → (+2, +3, +4, +5) → <b>17</b>"
+                },
+                {
+                    "cat": "สลับชุด",
+                    "series": [
+                                        "4",
+                                        "5",
+                                        "8",
+                                        "10",
+                                        "16",
+                                        "20",
+                                        "32",
+                                        "?"
+                    ],
+                    "options": [
+                                        "38",
+                                        "40",
+                                        "42",
+                                        "45"
+                    ],
+                    "correct": 1,
+                    "steps": "แยกเป็น 2 ชุดสลับกัน:<br>• ชุดตำแหน่งคี่: <b>4, 8, 16, 32</b> (×2 คงที่)<br>• ชุดตำแหน่งคู่: <b>5, 10, 20</b> (×2 คงที่)<br>ตำแหน่ง ? อยู่ในตำแหน่งคู่ (2, 4, 6, ...) → คำตอบคือ <b>40</b>",
+                    "think": "สังเกตว่าพจน์ในโจทย์มีจำนวนมาก (8–9 ตัว) และตัวเลขสลับขึ้น-ลงไม่เป็นทิศทางเดียว ให้สันนิษฐานว่าเป็น <b>อนุกรม 2 ชุดสลับกัน</b>",
+                    "quick": "ขีดข้ามทีละ 1 ตัว ดูเฉพาะชุดที่มี ? (ตำแหน่งคู่ (2, 4, 6, ...)): <b>5, 10, 20</b> → (×2 คงที่) → <b>40</b>"
+                },
+                {
+                    "cat": "สลับชุด",
+                    "series": [
+                                        "10",
+                                        "9",
+                                        "20",
+                                        "8",
+                                        "35",
+                                        "6",
+                                        "55",
+                                        "3",
+                                        "?"
+                    ],
+                    "options": [
+                                        "75",
+                                        "78",
+                                        "80",
+                                        "82"
+                    ],
+                    "correct": 2,
+                    "steps": "แยกเป็น 2 ชุดสลับกัน:<br>• ชุดตำแหน่งคี่: <b>10, 20, 35, 55</b> (+10, +15, +20, +25)<br>• ชุดตำแหน่งคู่: <b>9, 8, 6, 3</b> (-1, -2, -3)<br>ตำแหน่ง ? อยู่ในตำแหน่งคี่ (1, 3, 5, ...) → คำตอบคือ <b>80</b>",
+                    "think": "สังเกตว่าพจน์ในโจทย์มีจำนวนมาก (8–9 ตัว) และตัวเลขสลับขึ้น-ลงไม่เป็นทิศทางเดียว ให้สันนิษฐานว่าเป็น <b>อนุกรม 2 ชุดสลับกัน</b>",
+                    "quick": "ขีดข้ามทีละ 1 ตัว ดูเฉพาะชุดที่มี ? (ตำแหน่งคี่ (1, 3, 5, ...)): <b>10, 20, 35, 55</b> → (+10, +15, +20, +25) → <b>80</b>"
+                },
+                {
+                    "cat": "สลับชุด",
+                    "series": [
+                                        "2",
+                                        "1",
+                                        "5",
+                                        "4",
+                                        "10",
+                                        "9",
+                                        "17",
+                                        "?"
+                    ],
+                    "options": [
+                                        "13",
+                                        "15",
+                                        "16",
+                                        "17"
+                    ],
+                    "correct": 2,
+                    "steps": "แยกเป็น 2 ชุดสลับกัน:<br>• ชุดตำแหน่งคี่: <b>2, 5, 10, 17</b> (n²+1 (+3,+5,+7))<br>• ชุดตำแหน่งคู่: <b>1, 4, 9</b> (n² (1²,2²,3²,4²))<br>ตำแหน่ง ? อยู่ในตำแหน่งคู่ (2, 4, 6, ...) → คำตอบคือ <b>16</b>",
+                    "think": "สังเกตว่าพจน์ในโจทย์มีจำนวนมาก (8–9 ตัว) และตัวเลขสลับขึ้น-ลงไม่เป็นทิศทางเดียว ให้สันนิษฐานว่าเป็น <b>อนุกรม 2 ชุดสลับกัน</b>",
+                    "quick": "ขีดข้ามทีละ 1 ตัว ดูเฉพาะชุดที่มี ? (ตำแหน่งคู่ (2, 4, 6, ...)): <b>1, 4, 9</b> → (n² (1²,2²,3²,4²)) → <b>16</b>"
+                },
+                {
+                    "cat": "สลับชุด",
+                    "series": [
+                                        "20",
+                                        "2",
+                                        "18",
+                                        "4",
+                                        "15",
+                                        "6",
+                                        "11",
+                                        "8",
+                                        "?"
+                    ],
+                    "options": [
+                                        "3",
+                                        "5",
+                                        "6",
+                                        "7"
+                    ],
+                    "correct": 2,
+                    "steps": "แยกเป็น 2 ชุดสลับกัน:<br>• ชุดตำแหน่งคี่: <b>20, 18, 15, 11</b> (-2, -3, -4, -5)<br>• ชุดตำแหน่งคู่: <b>2, 4, 6, 8</b> (+2 คงที่)<br>ตำแหน่ง ? อยู่ในตำแหน่งคี่ (1, 3, 5, ...) → คำตอบคือ <b>6</b>",
+                    "think": "สังเกตว่าพจน์ในโจทย์มีจำนวนมาก (8–9 ตัว) และตัวเลขสลับขึ้น-ลงไม่เป็นทิศทางเดียว ให้สันนิษฐานว่าเป็น <b>อนุกรม 2 ชุดสลับกัน</b>",
+                    "quick": "ขีดข้ามทีละ 1 ตัว ดูเฉพาะชุดที่มี ? (ตำแหน่งคี่ (1, 3, 5, ...)): <b>20, 18, 15, 11</b> → (-2, -3, -4, -5) → <b>6</b>"
+                },
+                {
+                    "cat": "สลับชุด",
+                    "series": [
+                                        "7",
+                                        "64",
+                                        "14",
+                                        "32",
+                                        "21",
+                                        "16",
+                                        "28",
+                                        "?"
+                    ],
+                    "options": [
+                                        "6",
+                                        "8",
+                                        "9",
+                                        "12"
+                    ],
+                    "correct": 1,
+                    "steps": "แยกเป็น 2 ชุดสลับกัน:<br>• ชุดตำแหน่งคี่: <b>7, 14, 21, 28</b> (+7 คงที่)<br>• ชุดตำแหน่งคู่: <b>64, 32, 16</b> (÷2 คงที่)<br>ตำแหน่ง ? อยู่ในตำแหน่งคู่ (2, 4, 6, ...) → คำตอบคือ <b>8</b>",
+                    "think": "สังเกตว่าพจน์ในโจทย์มีจำนวนมาก (8–9 ตัว) และตัวเลขสลับขึ้น-ลงไม่เป็นทิศทางเดียว ให้สันนิษฐานว่าเป็น <b>อนุกรม 2 ชุดสลับกัน</b>",
+                    "quick": "ขีดข้ามทีละ 1 ตัว ดูเฉพาะชุดที่มี ? (ตำแหน่งคู่ (2, 4, 6, ...)): <b>64, 32, 16</b> → (÷2 คงที่) → <b>8</b>"
+                },
+                {
+                    "cat": "สลับชุด",
+                    "series": [
+                                        "1",
+                                        "90",
+                                        "2",
+                                        "85",
+                                        "4",
+                                        "79",
+                                        "8",
+                                        "72",
+                                        "?"
+                    ],
+                    "options": [
+                                        "15",
+                                        "16",
+                                        "19",
+                                        "20"
+                    ],
+                    "correct": 1,
+                    "steps": "แยกเป็น 2 ชุดสลับกัน:<br>• ชุดตำแหน่งคี่: <b>1, 2, 4, 8</b> (×2 คงที่)<br>• ชุดตำแหน่งคู่: <b>90, 85, 79, 72</b> (-5, -6, -7)<br>ตำแหน่ง ? อยู่ในตำแหน่งคี่ (1, 3, 5, ...) → คำตอบคือ <b>16</b>",
+                    "think": "สังเกตว่าพจน์ในโจทย์มีจำนวนมาก (8–9 ตัว) และตัวเลขสลับขึ้น-ลงไม่เป็นทิศทางเดียว ให้สันนิษฐานว่าเป็น <b>อนุกรม 2 ชุดสลับกัน</b>",
+                    "quick": "ขีดข้ามทีละ 1 ตัว ดูเฉพาะชุดที่มี ? (ตำแหน่งคี่ (1, 3, 5, ...)): <b>1, 2, 4, 8</b> → (×2 คงที่) → <b>16</b>"
+                },
+                {
+                    "cat": "สลับชุด",
+                    "series": [
+                                        "11",
+                                        "10",
+                                        "13",
+                                        "14",
+                                        "17",
+                                        "18",
+                                        "23",
+                                        "?"
+                    ],
+                    "options": [
+                                        "20",
+                                        "22",
+                                        "25",
+                                        "26"
+                    ],
+                    "correct": 1,
+                    "steps": "แยกเป็น 2 ชุดสลับกัน:<br>• ชุดตำแหน่งคี่: <b>11, 13, 17, 23</b> (+2, +4, +6)<br>• ชุดตำแหน่งคู่: <b>10, 14, 18</b> (+4 คงที่)<br>ตำแหน่ง ? อยู่ในตำแหน่งคู่ (2, 4, 6, ...) → คำตอบคือ <b>22</b>",
+                    "think": "สังเกตว่าพจน์ในโจทย์มีจำนวนมาก (8–9 ตัว) และตัวเลขสลับขึ้น-ลงไม่เป็นทิศทางเดียว ให้สันนิษฐานว่าเป็น <b>อนุกรม 2 ชุดสลับกัน</b>",
+                    "quick": "ขีดข้ามทีละ 1 ตัว ดูเฉพาะชุดที่มี ? (ตำแหน่งคู่ (2, 4, 6, ...)): <b>10, 14, 18</b> → (+4 คงที่) → <b>22</b>"
+                },
+                {
+                    "cat": "สลับชุด",
+                    "series": [
+                                        "5",
+                                        "100",
+                                        "7",
+                                        "92",
+                                        "11",
+                                        "84",
+                                        "17",
+                                        "76",
+                                        "?"
+                    ],
+                    "options": [
+                                        "25",
+                                        "26",
+                                        "27",
+                                        "28"
+                    ],
+                    "correct": 0,
+                    "steps": "แยกเป็น 2 ชุดสลับกัน:<br>• ชุดตำแหน่งคี่: <b>5, 7, 11, 17</b> (+2, +4, +6, +8)<br>• ชุดตำแหน่งคู่: <b>100, 92, 84, 76</b> (-8 คงที่)<br>ตำแหน่ง ? อยู่ในตำแหน่งคี่ (1, 3, 5, ...) → คำตอบคือ <b>25</b>",
+                    "think": "สังเกตว่าพจน์ในโจทย์มีจำนวนมาก (8–9 ตัว) และตัวเลขสลับขึ้น-ลงไม่เป็นทิศทางเดียว ให้สันนิษฐานว่าเป็น <b>อนุกรม 2 ชุดสลับกัน</b>",
+                    "quick": "ขีดข้ามทีละ 1 ตัว ดูเฉพาะชุดที่มี ? (ตำแหน่งคี่ (1, 3, 5, ...)): <b>5, 7, 11, 17</b> → (+2, +4, +6, +8) → <b>25</b>"
+                },
+                {
+                    "cat": "สลับชุด",
+                    "series": [
+                                        "3",
+                                        "81",
+                                        "6",
+                                        "27",
+                                        "12",
+                                        "9",
+                                        "24",
+                                        "?"
+                    ],
+                    "options": [
+                                        "0",
+                                        "1",
+                                        "3",
+                                        "5"
+                    ],
+                    "correct": 2,
+                    "steps": "แยกเป็น 2 ชุดสลับกัน:<br>• ชุดตำแหน่งคี่: <b>3, 6, 12, 24</b> (×2 คงที่)<br>• ชุดตำแหน่งคู่: <b>81, 27, 9</b> (÷3 คงที่)<br>ตำแหน่ง ? อยู่ในตำแหน่งคู่ (2, 4, 6, ...) → คำตอบคือ <b>3</b>",
+                    "think": "สังเกตว่าพจน์ในโจทย์มีจำนวนมาก (8–9 ตัว) และตัวเลขสลับขึ้น-ลงไม่เป็นทิศทางเดียว ให้สันนิษฐานว่าเป็น <b>อนุกรม 2 ชุดสลับกัน</b>",
+                    "quick": "ขีดข้ามทีละ 1 ตัว ดูเฉพาะชุดที่มี ? (ตำแหน่งคู่ (2, 4, 6, ...)): <b>81, 27, 9</b> → (÷3 คงที่) → <b>3</b>"
+                },
+                {
+                    "cat": "สลับชุด",
+                    "series": [
+                                        "2",
+                                        "10",
+                                        "100",
+                                        "4",
+                                        "15",
+                                        "90",
+                                        "6",
+                                        "20",
+                                        "80",
+                                        "8",
+                                        "?"
+                    ],
+                    "options": [
+                                        "24",
+                                        "25",
+                                        "27",
+                                        "29"
+                    ],
+                    "correct": 1,
+                    "steps": "แยกเป็น <b>3 ชุดสลับกัน</b>:<br>• ชุดที่ 1: 2, 4, 6, 8 (+2)<br>• ชุดที่ 2: 10, 15, 20 (+5)<br>• ชุดที่ 3: 100, 90, 80 (-10)<br>ตำแหน่ง ? อยู่ในชุดที่ 2 (ตัวที่ 2, 5, 8, 11) → <b>25</b>",
+                    "think": "โจทย์ยาวถึง 10–11 ตัว ให้ลองแบ่งกลุ่มละ 3 ตัวทันที จะเห็นว่าแต่ละตำแหน่งเดินเป็นแพตเทิร์นของตัวเองชัดเจน",
+                    "quick": "ถอยหลังจาก ? ทีละ 3 ช่อง: <b>10, 15, 20</b> (+5) → <b>25</b>"
+                },
+                {
+                    "cat": "สลับชุด",
+                    "series": [
+                                        "1",
+                                        "50",
+                                        "5",
+                                        "3",
+                                        "48",
+                                        "10",
+                                        "5",
+                                        "46",
+                                        "20",
+                                        "7",
+                                        "44",
+                                        "?"
+                    ],
+                    "options": [
+                                        "40",
+                                        "42",
+                                        "44",
+                                        "45"
+                    ],
+                    "correct": 0,
+                    "steps": "แยกเป็น <b>3 ชุดสลับกัน</b>:<br>• ชุดที่ 1: 1, 3, 5, 7 (+2)<br>• ชุดที่ 2: 50, 48, 46, 44 (-2)<br>• ชุดที่ 3: 5, 10, 20 (×2)<br>ตำแหน่ง ? อยู่ในชุดที่ 3 (ตัวที่ 3, 6, 9, 12) → <b>40</b>",
+                    "think": "โจทย์ยาวถึง 10–11 ตัว ให้ลองแบ่งกลุ่มละ 3 ตัวทันที จะเห็นว่าแต่ละตำแหน่งเดินเป็นแพตเทิร์นของตัวเองชัดเจน",
+                    "quick": "ถอยหลังจาก ? ทีละ 3 ช่อง: <b>5, 10, 20</b> (×2) → <b>40</b>"
+                },
+                {
+                    "cat": "คูณ/รูปแบบผสม",
+                    "series": [
+                                        "3",
+                                        "7",
+                                        "15",
+                                        "31",
+                                        "63",
+                                        "?"
+                    ],
+                    "options": [
+                                        "127",
+                                        "129",
+                                        "131",
+                                        "132"
+                    ],
+                    "correct": 0,
+                    "steps": "รูปแบบคงที่ <b>×2 + 1</b>:<br>3 × 2 + 1 = 7<br>7 × 2 + 1 = 15<br>15 × 2 + 1 = 31<br>31 × 2 + 1 = 63<br><b>63 × 2 + 1 = 127</b>",
+                    "think": "ตัวเลขโตเร็วประมาณ <b>2 เท่า</b> ของตัวก่อนหน้า แต่ไม่ลงตัวเป๊ะ ให้ลองคูณ 2 แล้วดูเศษที่ต้องบวก/ลบ",
+                    "quick": "เช็กหลักหน่วย: (3 × 2 + 1) ลงท้ายด้วย <b>7</b> → ตัดช้อยส์ที่ไม่ใช่ได้เลย คำตอบคือ <b>127</b>"
+                },
+                {
+                    "cat": "คูณ/รูปแบบผสม",
+                    "series": [
+                                        "4",
+                                        "7",
+                                        "13",
+                                        "25",
+                                        "49",
+                                        "?"
+                    ],
+                    "options": [
+                                        "93",
+                                        "97",
+                                        "99",
+                                        "100"
+                    ],
+                    "correct": 1,
+                    "steps": "รูปแบบคงที่ <b>×2 - 1</b>:<br>4 × 2 - 1 = 7<br>7 × 2 - 1 = 13<br>13 × 2 - 1 = 25<br>25 × 2 - 1 = 49<br><b>49 × 2 - 1 = 97</b>",
+                    "think": "ตัวเลขโตเร็วประมาณ <b>2 เท่า</b> ของตัวก่อนหน้า แต่ไม่ลงตัวเป๊ะ ให้ลองคูณ 2 แล้วดูเศษที่ต้องบวก/ลบ",
+                    "quick": "เช็กหลักหน่วย: (9 × 2 - 1) ลงท้ายด้วย <b>7</b> → ตัดช้อยส์ที่ไม่ใช่ได้เลย คำตอบคือ <b>97</b>"
+                },
+                {
+                    "cat": "คูณ/รูปแบบผสม",
+                    "series": [
+                                        "2",
+                                        "5",
+                                        "14",
+                                        "41",
+                                        "122",
+                                        "?"
+                    ],
+                    "options": [
+                                        "363",
+                                        "365",
+                                        "370",
+                                        "375"
+                    ],
+                    "correct": 1,
+                    "steps": "รูปแบบคงที่ <b>×3 - 1</b>:<br>2 × 3 - 1 = 5<br>5 × 3 - 1 = 14<br>14 × 3 - 1 = 41<br>41 × 3 - 1 = 122<br><b>122 × 3 - 1 = 365</b>",
+                    "think": "ตัวเลขโตเร็วประมาณ <b>3 เท่า</b> ของตัวก่อนหน้า แต่ไม่ลงตัวเป๊ะ ให้ลองคูณ 3 แล้วดูเศษที่ต้องบวก/ลบ",
+                    "quick": "เช็กหลักหน่วย: (2 × 3 - 1) ลงท้ายด้วย <b>5</b> → ตัดช้อยส์ที่ไม่ใช่ได้เลย คำตอบคือ <b>365</b>"
+                },
+                {
+                    "cat": "คูณ/รูปแบบผสม",
+                    "series": [
+                                        "1",
+                                        "5",
+                                        "17",
+                                        "53",
+                                        "161",
+                                        "?"
+                    ],
+                    "options": [
+                                        "485",
+                                        "489",
+                                        "497",
+                                        "505"
+                    ],
+                    "correct": 0,
+                    "steps": "รูปแบบคงที่ <b>×3 + 2</b>:<br>1 × 3 + 2 = 5<br>5 × 3 + 2 = 17<br>17 × 3 + 2 = 53<br>53 × 3 + 2 = 161<br><b>161 × 3 + 2 = 485</b>",
+                    "think": "ตัวเลขโตเร็วประมาณ <b>3 เท่า</b> ของตัวก่อนหน้า แต่ไม่ลงตัวเป๊ะ ให้ลองคูณ 3 แล้วดูเศษที่ต้องบวก/ลบ",
+                    "quick": "เช็กหลักหน่วย: (1 × 3 + 2) ลงท้ายด้วย <b>5</b> → ตัดช้อยส์ที่ไม่ใช่ได้เลย คำตอบคือ <b>485</b>"
+                },
+                {
+                    "cat": "คูณ/รูปแบบผสม",
+                    "series": [
+                                        "5",
+                                        "12",
+                                        "26",
+                                        "54",
+                                        "110",
+                                        "?"
+                    ],
+                    "options": [
+                                        "212",
+                                        "222",
+                                        "227",
+                                        "242"
+                    ],
+                    "correct": 1,
+                    "steps": "รูปแบบคงที่ <b>×2 + 2</b>:<br>5 × 2 + 2 = 12<br>12 × 2 + 2 = 26<br>26 × 2 + 2 = 54<br>54 × 2 + 2 = 110<br><b>110 × 2 + 2 = 222</b>",
+                    "think": "ตัวเลขโตเร็วประมาณ <b>2 เท่า</b> ของตัวก่อนหน้า แต่ไม่ลงตัวเป๊ะ ให้ลองคูณ 2 แล้วดูเศษที่ต้องบวก/ลบ",
+                    "quick": "เช็กหลักหน่วย: (0 × 2 + 2) ลงท้ายด้วย <b>2</b> → ตัดช้อยส์ที่ไม่ใช่ได้เลย คำตอบคือ <b>222</b>"
+                },
+                {
+                    "cat": "คูณ/รูปแบบผสม",
+                    "series": [
+                                        "3",
+                                        "4",
+                                        "6",
+                                        "10",
+                                        "18",
+                                        "?"
+                    ],
+                    "options": [
+                                        "31",
+                                        "32",
+                                        "34",
+                                        "36"
+                    ],
+                    "correct": 2,
+                    "steps": "รูปแบบคงที่ <b>×2 - 2</b>:<br>3 × 2 - 2 = 4<br>4 × 2 - 2 = 6<br>6 × 2 - 2 = 10<br>10 × 2 - 2 = 18<br><b>18 × 2 - 2 = 34</b>",
+                    "think": "ตัวเลขโตเร็วประมาณ <b>2 เท่า</b> ของตัวก่อนหน้า แต่ไม่ลงตัวเป๊ะ ให้ลองคูณ 2 แล้วดูเศษที่ต้องบวก/ลบ",
+                    "quick": "เช็กหลักหน่วย: (8 × 2 - 2) ลงท้ายด้วย <b>4</b> → ตัดช้อยส์ที่ไม่ใช่ได้เลย คำตอบคือ <b>34</b>"
+                },
+                {
+                    "cat": "คูณ/รูปแบบผสม",
+                    "series": [
+                                        "2",
+                                        "5",
+                                        "17",
+                                        "65",
+                                        "?"
+                    ],
+                    "options": [
+                                        "247",
+                                        "257",
+                                        "259",
+                                        "269"
+                    ],
+                    "correct": 1,
+                    "steps": "รูปแบบคงที่ <b>×4 - 3</b>:<br>2 × 4 - 3 = 5<br>5 × 4 - 3 = 17<br>17 × 4 - 3 = 65<br><b>65 × 4 - 3 = 257</b>",
+                    "think": "ตัวเลขโตเร็วประมาณ <b>4 เท่า</b> ของตัวก่อนหน้า แต่ไม่ลงตัวเป๊ะ ให้ลองคูณ 4 แล้วดูเศษที่ต้องบวก/ลบ",
+                    "quick": "เช็กหลักหน่วย: (5 × 4 - 3) ลงท้ายด้วย <b>7</b> → ตัดช้อยส์ที่ไม่ใช่ได้เลย คำตอบคือ <b>257</b>"
+                },
+                {
+                    "cat": "คูณ/รูปแบบผสม",
+                    "series": [
+                                        "4",
+                                        "13",
+                                        "40",
+                                        "121",
+                                        "?"
+                    ],
+                    "options": [
+                                        "354",
+                                        "359",
+                                        "364",
+                                        "366"
+                    ],
+                    "correct": 2,
+                    "steps": "รูปแบบคงที่ <b>×3 + 1</b>:<br>4 × 3 + 1 = 13<br>13 × 3 + 1 = 40<br>40 × 3 + 1 = 121<br><b>121 × 3 + 1 = 364</b>",
+                    "think": "ตัวเลขโตเร็วประมาณ <b>3 เท่า</b> ของตัวก่อนหน้า แต่ไม่ลงตัวเป๊ะ ให้ลองคูณ 3 แล้วดูเศษที่ต้องบวก/ลบ",
+                    "quick": "เช็กหลักหน่วย: (1 × 3 + 1) ลงท้ายด้วย <b>4</b> → ตัดช้อยส์ที่ไม่ใช่ได้เลย คำตอบคือ <b>364</b>"
+                },
+                {
+                    "cat": "คูณ/รูปแบบผสม",
+                    "series": [
+                                        "1",
+                                        "2",
+                                        "6",
+                                        "24",
+                                        "120",
+                                        "?"
+                    ],
+                    "options": [
+                                        "700",
+                                        "720",
+                                        "730",
+                                        "820"
+                    ],
+                    "correct": 1,
+                    "steps": "รูปแบบการคำนวณ: <b>×2, ×3, ×4, ×5, ×6 (แฟกทอเรียล n!)</b><br>นำมาใช้กับพจน์สุดท้าย (120) จะได้ผลลัพธ์ <b>720</b>",
+                    "think": "เลขเพิ่มหรือลดแบบก้าวกระโดด (เป็นเท่าตัว) ให้เทียบอัตราส่วนระหว่างพจน์ติดกันทันที",
+                    "quick": "โฟกัสคู่สุดท้ายและรูปแบบ <b>×2, ×3, ×4, ×5, ×6 (แฟกทอเรียล n!)</b> → ได้ <b>720</b> (หลักหน่วย <b>0</b>)"
+                },
+                {
+                    "cat": "คูณ/รูปแบบผสม",
+                    "series": [
+                                        "3",
+                                        "6",
+                                        "18",
+                                        "72",
+                                        "360",
+                                        "?"
+                    ],
+                    "options": [
+                                        "2,160",
+                                        "2,200",
+                                        "2,210",
+                                        "2,260"
+                    ],
+                    "correct": 0,
+                    "steps": "รูปแบบการคำนวณ: <b>×2, ×3, ×4, ×5, ×6</b><br>นำมาใช้กับพจน์สุดท้าย (360) จะได้ผลลัพธ์ <b>2,160</b>",
+                    "think": "เลขเพิ่มหรือลดแบบก้าวกระโดด (เป็นเท่าตัว) ให้เทียบอัตราส่วนระหว่างพจน์ติดกันทันที",
+                    "quick": "โฟกัสคู่สุดท้ายและรูปแบบ <b>×2, ×3, ×4, ×5, ×6</b> → ได้ <b>2,160</b> (หลักหน่วย <b>0</b>)"
+                },
+                {
+                    "cat": "คูณ/รูปแบบผสม",
+                    "series": [
+                                        "2",
+                                        "6",
+                                        "24",
+                                        "120",
+                                        "?"
+                    ],
+                    "options": [
+                                        "710",
+                                        "720",
+                                        "760",
+                                        "770"
+                    ],
+                    "correct": 1,
+                    "steps": "รูปแบบการคำนวณ: <b>×3, ×4, ×5, ×6</b><br>นำมาใช้กับพจน์สุดท้าย (120) จะได้ผลลัพธ์ <b>720</b>",
+                    "think": "เลขเพิ่มหรือลดแบบก้าวกระโดด (เป็นเท่าตัว) ให้เทียบอัตราส่วนระหว่างพจน์ติดกันทันที",
+                    "quick": "โฟกัสคู่สุดท้ายและรูปแบบ <b>×3, ×4, ×5, ×6</b> → ได้ <b>720</b> (หลักหน่วย <b>0</b>)"
+                },
+                {
+                    "cat": "คูณ/รูปแบบผสม",
+                    "series": [
+                                        "720",
+                                        "120",
+                                        "24",
+                                        "6",
+                                        "?"
+                    ],
+                    "options": [
+                                        "0",
+                                        "1",
+                                        "2",
+                                        "5"
+                    ],
+                    "correct": 2,
+                    "steps": "รูปแบบการคำนวณ: <b>÷6, ÷5, ÷4, ÷3</b><br>นำมาใช้กับพจน์สุดท้าย (6) จะได้ผลลัพธ์ <b>2</b>",
+                    "think": "เลขเพิ่มหรือลดแบบก้าวกระโดด (เป็นเท่าตัว) ให้เทียบอัตราส่วนระหว่างพจน์ติดกันทันที",
+                    "quick": "โฟกัสคู่สุดท้ายและรูปแบบ <b>÷6, ÷5, ÷4, ÷3</b> → ได้ <b>2</b> (หลักหน่วย <b>2</b>)"
+                },
+                {
+                    "cat": "คูณ/รูปแบบผสม",
+                    "series": [
+                                        "1",
+                                        "4",
+                                        "13",
+                                        "40",
+                                        "121",
+                                        "?"
+                    ],
+                    "options": [
+                                        "354",
+                                        "364",
+                                        "369",
+                                        "374"
+                    ],
+                    "correct": 1,
+                    "steps": "รูปแบบการคำนวณ: <b>×3 + 1 ทุกขั้น</b><br>นำมาใช้กับพจน์สุดท้าย (121) จะได้ผลลัพธ์ <b>364</b>",
+                    "think": "เลขเพิ่มหรือลดแบบก้าวกระโดด (เป็นเท่าตัว) ให้เทียบอัตราส่วนระหว่างพจน์ติดกันทันที",
+                    "quick": "โฟกัสคู่สุดท้ายและรูปแบบ <b>×3 + 1 ทุกขั้น</b> → ได้ <b>364</b> (หลักหน่วย <b>4</b>)"
+                },
+                {
+                    "cat": "คูณ/รูปแบบผสม",
+                    "series": [
+                                        "2",
+                                        "7",
+                                        "23",
+                                        "72",
+                                        "?"
+                    ],
+                    "options": [
+                                        "210",
+                                        "220",
+                                        "225",
+                                        "232"
+                    ],
+                    "correct": 1,
+                    "steps": "รูปแบบการคำนวณ: <b>×3 + 1, ×3 + 2, ×3 + 3, ×3 + 4</b><br>นำมาใช้กับพจน์สุดท้าย (72) จะได้ผลลัพธ์ <b>220</b>",
+                    "think": "เลขเพิ่มหรือลดแบบก้าวกระโดด (เป็นเท่าตัว) ให้เทียบอัตราส่วนระหว่างพจน์ติดกันทันที",
+                    "quick": "โฟกัสคู่สุดท้ายและรูปแบบ <b>×3 + 1, ×3 + 2, ×3 + 3, ×3 + 4</b> → ได้ <b>220</b> (หลักหน่วย <b>0</b>)"
+                },
+                {
+                    "cat": "ยกกำลัง/พหุนาม",
+                    "series": [
+                                        "0",
+                                        "3",
+                                        "8",
+                                        "15",
+                                        "24",
+                                        "?"
+                    ],
+                    "options": [
+                                        "33",
+                                        "35",
+                                        "36",
+                                        "39"
+                    ],
+                    "correct": 1,
+                    "steps": "ใช้สูตร <b>n² - 1</b>:<br>n=1: n² - 1 = 0<br>n=2: n² - 1 = 3<br>n=3: n² - 1 = 8<br>n=4: n² - 1 = 15<br>n=5: n² - 1 = 24<br><b>n=6: n² - 1 = 35</b>",
+                    "think": "จำชุด <b>กำลังสอง (1, 4, 9, 16, 25, 36, 49)</b> และ <b>กำลังสาม (1, 8, 27, 64, 125, 216, 343)</b> ไว้เปรียบเทียบ จะมองออกทันทีว่าโจทย์บวก/ลบคลาดจากค่าจริงอยู่เท่าไร",
+                    "quick": "รู้สูตร <b>n² - 1</b> แทนค่าตัวถัดไป <b>n=6</b> ได้ทันที → <b>35</b>"
+                },
+                {
+                    "cat": "ยกกำลัง/พหุนาม",
+                    "series": [
+                                        "3",
+                                        "6",
+                                        "11",
+                                        "18",
+                                        "27",
+                                        "?"
+                    ],
+                    "options": [
+                                        "36",
+                                        "38",
+                                        "39",
+                                        "41"
+                    ],
+                    "correct": 1,
+                    "steps": "ใช้สูตร <b>n² + 2</b>:<br>n=1: n² + 2 = 3<br>n=2: n² + 2 = 6<br>n=3: n² + 2 = 11<br>n=4: n² + 2 = 18<br>n=5: n² + 2 = 27<br><b>n=6: n² + 2 = 38</b>",
+                    "think": "จำชุด <b>กำลังสอง (1, 4, 9, 16, 25, 36, 49)</b> และ <b>กำลังสาม (1, 8, 27, 64, 125, 216, 343)</b> ไว้เปรียบเทียบ จะมองออกทันทีว่าโจทย์บวก/ลบคลาดจากค่าจริงอยู่เท่าไร",
+                    "quick": "รู้สูตร <b>n² + 2</b> แทนค่าตัวถัดไป <b>n=6</b> ได้ทันที → <b>38</b>"
+                },
+                {
+                    "cat": "ยกกำลัง/พหุนาม",
+                    "series": [
+                                        "4",
+                                        "7",
+                                        "12",
+                                        "19",
+                                        "28",
+                                        "?"
+                    ],
+                    "options": [
+                                        "37",
+                                        "39",
+                                        "42",
+                                        "43"
+                    ],
+                    "correct": 1,
+                    "steps": "ใช้สูตร <b>n² + 3</b>:<br>n=1: n² + 3 = 4<br>n=2: n² + 3 = 7<br>n=3: n² + 3 = 12<br>n=4: n² + 3 = 19<br>n=5: n² + 3 = 28<br><b>n=6: n² + 3 = 39</b>",
+                    "think": "จำชุด <b>กำลังสอง (1, 4, 9, 16, 25, 36, 49)</b> และ <b>กำลังสาม (1, 8, 27, 64, 125, 216, 343)</b> ไว้เปรียบเทียบ จะมองออกทันทีว่าโจทย์บวก/ลบคลาดจากค่าจริงอยู่เท่าไร",
+                    "quick": "รู้สูตร <b>n² + 3</b> แทนค่าตัวถัดไป <b>n=6</b> ได้ทันที → <b>39</b>"
+                },
+                {
+                    "cat": "ยกกำลัง/พหุนาม",
+                    "series": [
+                                        "2",
+                                        "7",
+                                        "14",
+                                        "23",
+                                        "34",
+                                        "?"
+                    ],
+                    "options": [
+                                        "42",
+                                        "43",
+                                        "47",
+                                        "57"
+                    ],
+                    "correct": 2,
+                    "steps": "ใช้สูตร <b>n² - 2</b>:<br>n=2: n² - 2 = 2<br>n=3: n² - 2 = 7<br>n=4: n² - 2 = 14<br>n=5: n² - 2 = 23<br>n=6: n² - 2 = 34<br><b>n=7: n² - 2 = 47</b>",
+                    "think": "จำชุด <b>กำลังสอง (1, 4, 9, 16, 25, 36, 49)</b> และ <b>กำลังสาม (1, 8, 27, 64, 125, 216, 343)</b> ไว้เปรียบเทียบ จะมองออกทันทีว่าโจทย์บวก/ลบคลาดจากค่าจริงอยู่เท่าไร",
+                    "quick": "รู้สูตร <b>n² - 2</b> แทนค่าตัวถัดไป <b>n=7</b> ได้ทันที → <b>47</b>"
+                },
+                {
+                    "cat": "ยกกำลัง/พหุนาม",
+                    "series": [
+                                        "4",
+                                        "16",
+                                        "36",
+                                        "64",
+                                        "100",
+                                        "?"
+                    ],
+                    "options": [
+                                        "139",
+                                        "144",
+                                        "146",
+                                        "150"
+                    ],
+                    "correct": 1,
+                    "steps": "ใช้สูตร <b>(2n)² (กำลังสองเลขคู่)</b>:<br>n=1: (2n)² (กำลังสองเลขคู่) = 4<br>n=2: (2n)² (กำลังสองเลขคู่) = 16<br>n=3: (2n)² (กำลังสองเลขคู่) = 36<br>n=4: (2n)² (กำลังสองเลขคู่) = 64<br>n=5: (2n)² (กำลังสองเลขคู่) = 100<br><b>n=6: (2n)² (กำลังสองเลขคู่) = 144</b>",
+                    "think": "จำชุด <b>กำลังสอง (1, 4, 9, 16, 25, 36, 49)</b> และ <b>กำลังสาม (1, 8, 27, 64, 125, 216, 343)</b> ไว้เปรียบเทียบ จะมองออกทันทีว่าโจทย์บวก/ลบคลาดจากค่าจริงอยู่เท่าไร",
+                    "quick": "รู้สูตร <b>(2n)² (กำลังสองเลขคู่)</b> แทนค่าตัวถัดไป <b>n=6</b> ได้ทันที → <b>144</b>"
+                },
+                {
+                    "cat": "ยกกำลัง/พหุนาม",
+                    "series": [
+                                        "1",
+                                        "9",
+                                        "25",
+                                        "49",
+                                        "81",
+                                        "?"
+                    ],
+                    "options": [
+                                        "119",
+                                        "121",
+                                        "123",
+                                        "131"
+                    ],
+                    "correct": 1,
+                    "steps": "ใช้สูตร <b>(2n-1)² (กำลังสองเลขคี่)</b>:<br>n=1: (2n-1)² (กำลังสองเลขคี่) = 1<br>n=2: (2n-1)² (กำลังสองเลขคี่) = 9<br>n=3: (2n-1)² (กำลังสองเลขคี่) = 25<br>n=4: (2n-1)² (กำลังสองเลขคี่) = 49<br>n=5: (2n-1)² (กำลังสองเลขคี่) = 81<br><b>n=6: (2n-1)² (กำลังสองเลขคี่) = 121</b>",
+                    "think": "จำชุด <b>กำลังสอง (1, 4, 9, 16, 25, 36, 49)</b> และ <b>กำลังสาม (1, 8, 27, 64, 125, 216, 343)</b> ไว้เปรียบเทียบ จะมองออกทันทีว่าโจทย์บวก/ลบคลาดจากค่าจริงอยู่เท่าไร",
+                    "quick": "รู้สูตร <b>(2n-1)² (กำลังสองเลขคี่)</b> แทนค่าตัวถัดไป <b>n=6</b> ได้ทันที → <b>121</b>"
+                },
+                {
+                    "cat": "ยกกำลัง/พหุนาม",
+                    "series": [
+                                        "1",
+                                        "8",
+                                        "27",
+                                        "64",
+                                        "125",
+                                        "?"
+                    ],
+                    "options": [
+                                        "214",
+                                        "216",
+                                        "218",
+                                        "236"
+                    ],
+                    "correct": 1,
+                    "steps": "ใช้สูตร <b>n³ (กำลังสามสมบูรณ์)</b>:<br>n=1: n³ (กำลังสามสมบูรณ์) = 1<br>n=2: n³ (กำลังสามสมบูรณ์) = 8<br>n=3: n³ (กำลังสามสมบูรณ์) = 27<br>n=4: n³ (กำลังสามสมบูรณ์) = 64<br>n=5: n³ (กำลังสามสมบูรณ์) = 125<br><b>n=6: n³ (กำลังสามสมบูรณ์) = 216</b>",
+                    "think": "จำชุด <b>กำลังสอง (1, 4, 9, 16, 25, 36, 49)</b> และ <b>กำลังสาม (1, 8, 27, 64, 125, 216, 343)</b> ไว้เปรียบเทียบ จะมองออกทันทีว่าโจทย์บวก/ลบคลาดจากค่าจริงอยู่เท่าไร",
+                    "quick": "รู้สูตร <b>n³ (กำลังสามสมบูรณ์)</b> แทนค่าตัวถัดไป <b>n=6</b> ได้ทันที → <b>216</b>"
+                },
+                {
+                    "cat": "ยกกำลัง/พหุนาม",
+                    "series": [
+                                        "2",
+                                        "9",
+                                        "28",
+                                        "65",
+                                        "126",
+                                        "?"
+                    ],
+                    "options": [
+                                        "212",
+                                        "217",
+                                        "222",
+                                        "229"
+                    ],
+                    "correct": 1,
+                    "steps": "ใช้สูตร <b>n³ + 1</b>:<br>n=1: n³ + 1 = 2<br>n=2: n³ + 1 = 9<br>n=3: n³ + 1 = 28<br>n=4: n³ + 1 = 65<br>n=5: n³ + 1 = 126<br><b>n=6: n³ + 1 = 217</b>",
+                    "think": "จำชุด <b>กำลังสอง (1, 4, 9, 16, 25, 36, 49)</b> และ <b>กำลังสาม (1, 8, 27, 64, 125, 216, 343)</b> ไว้เปรียบเทียบ จะมองออกทันทีว่าโจทย์บวก/ลบคลาดจากค่าจริงอยู่เท่าไร",
+                    "quick": "รู้สูตร <b>n³ + 1</b> แทนค่าตัวถัดไป <b>n=6</b> ได้ทันที → <b>217</b>"
+                },
+                {
+                    "cat": "ยกกำลัง/พหุนาม",
+                    "series": [
+                                        "6",
+                                        "25",
+                                        "62",
+                                        "123",
+                                        "214",
+                                        "?"
+                    ],
+                    "options": [
+                                        "336",
+                                        "341",
+                                        "345",
+                                        "361"
+                    ],
+                    "correct": 1,
+                    "steps": "ใช้สูตร <b>n³ - 2</b>:<br>n=2: n³ - 2 = 6<br>n=3: n³ - 2 = 25<br>n=4: n³ - 2 = 62<br>n=5: n³ - 2 = 123<br>n=6: n³ - 2 = 214<br><b>n=7: n³ - 2 = 341</b>",
+                    "think": "จำชุด <b>กำลังสอง (1, 4, 9, 16, 25, 36, 49)</b> และ <b>กำลังสาม (1, 8, 27, 64, 125, 216, 343)</b> ไว้เปรียบเทียบ จะมองออกทันทีว่าโจทย์บวก/ลบคลาดจากค่าจริงอยู่เท่าไร",
+                    "quick": "รู้สูตร <b>n³ - 2</b> แทนค่าตัวถัดไป <b>n=7</b> ได้ทันที → <b>341</b>"
+                },
+                {
+                    "cat": "ยกกำลัง/พหุนาม",
+                    "series": [
+                                        "6",
+                                        "12",
+                                        "20",
+                                        "30",
+                                        "42",
+                                        "?"
+                    ],
+                    "options": [
+                                        "52",
+                                        "56",
+                                        "60",
+                                        "61"
+                    ],
+                    "correct": 1,
+                    "steps": "ใช้สูตร <b>n² + n (เทียบเท่า n(n+1))</b>:<br>n=2: n² + n (เทียบเท่า n(n+1)) = 6<br>n=3: n² + n (เทียบเท่า n(n+1)) = 12<br>n=4: n² + n (เทียบเท่า n(n+1)) = 20<br>n=5: n² + n (เทียบเท่า n(n+1)) = 30<br>n=6: n² + n (เทียบเท่า n(n+1)) = 42<br><b>n=7: n² + n (เทียบเท่า n(n+1)) = 56</b>",
+                    "think": "จำชุด <b>กำลังสอง (1, 4, 9, 16, 25, 36, 49)</b> และ <b>กำลังสาม (1, 8, 27, 64, 125, 216, 343)</b> ไว้เปรียบเทียบ จะมองออกทันทีว่าโจทย์บวก/ลบคลาดจากค่าจริงอยู่เท่าไร",
+                    "quick": "รู้สูตร <b>n² + n (เทียบเท่า n(n+1))</b> แทนค่าตัวถัดไป <b>n=7</b> ได้ทันที → <b>56</b>"
+                },
+                {
+                    "cat": "ยกกำลัง/พหุนาม",
+                    "series": [
+                                        "2",
+                                        "8",
+                                        "18",
+                                        "32",
+                                        "50",
+                                        "?"
+                    ],
+                    "options": [
+                                        "67",
+                                        "72",
+                                        "74",
+                                        "75"
+                    ],
+                    "correct": 1,
+                    "steps": "ใช้สูตร <b>2n²</b>:<br>n=1: 2n² = 2<br>n=2: 2n² = 8<br>n=3: 2n² = 18<br>n=4: 2n² = 32<br>n=5: 2n² = 50<br><b>n=6: 2n² = 72</b>",
+                    "think": "จำชุด <b>กำลังสอง (1, 4, 9, 16, 25, 36, 49)</b> และ <b>กำลังสาม (1, 8, 27, 64, 125, 216, 343)</b> ไว้เปรียบเทียบ จะมองออกทันทีว่าโจทย์บวก/ลบคลาดจากค่าจริงอยู่เท่าไร",
+                    "quick": "รู้สูตร <b>2n²</b> แทนค่าตัวถัดไป <b>n=6</b> ได้ทันที → <b>72</b>"
+                },
+                {
+                    "cat": "ยกกำลัง/พหุนาม",
+                    "series": [
+                                        "3",
+                                        "8",
+                                        "15",
+                                        "24",
+                                        "35",
+                                        "?"
+                    ],
+                    "options": [
+                                        "43",
+                                        "48",
+                                        "52",
+                                        "53"
+                    ],
+                    "correct": 1,
+                    "steps": "ใช้สูตร <b>n(n+2)</b>:<br>n=1: n(n+2) = 3<br>n=2: n(n+2) = 8<br>n=3: n(n+2) = 15<br>n=4: n(n+2) = 24<br>n=5: n(n+2) = 35<br><b>n=6: n(n+2) = 48</b>",
+                    "think": "จำชุด <b>กำลังสอง (1, 4, 9, 16, 25, 36, 49)</b> และ <b>กำลังสาม (1, 8, 27, 64, 125, 216, 343)</b> ไว้เปรียบเทียบ จะมองออกทันทีว่าโจทย์บวก/ลบคลาดจากค่าจริงอยู่เท่าไร",
+                    "quick": "รู้สูตร <b>n(n+2)</b> แทนค่าตัวถัดไป <b>n=6</b> ได้ทันที → <b>48</b>"
+                },
+                {
+                    "cat": "ฟีโบนักชี/รวมพจน์",
+                    "series": [
+                                        "1",
+                                        "4",
+                                        "5",
+                                        "9",
+                                        "14",
+                                        "23",
+                                        "?"
+                    ],
+                    "options": [
+                                        "35",
+                                        "36",
+                                        "37",
+                                        "40"
+                    ],
+                    "correct": 2,
+                    "steps": "รูปแบบ <b>ผลบวก 2 พจน์ก่อนหน้า</b>:<br>1 + 4 = 5<br>4 + 5 = 9<br>5 + 9 = 14<br>9 + 14 = 23<br><b>14 + 23 = 37</b>",
+                    "think": "ถ้าลบหาผลต่างแล้วได้เลขที่หน้าตาคล้ายโจทย์เอง ให้ลองเอา <b>2 พจน์ติดกันบวกกัน</b> เพื่อเช็กว่าเท่ากับพจน์ถัดไปหรือไม่",
+                    "quick": "จับ 2 ตัวท้ายบวกกันทันที: <b>14 + 23 = 37</b>"
+                },
+                {
+                    "cat": "ฟีโบนักชี/รวมพจน์",
+                    "series": [
+                                        "2",
+                                        "5",
+                                        "7",
+                                        "12",
+                                        "19",
+                                        "31",
+                                        "?"
+                    ],
+                    "options": [
+                                        "46",
+                                        "50",
+                                        "53",
+                                        "55"
+                    ],
+                    "correct": 1,
+                    "steps": "รูปแบบ <b>ผลบวก 2 พจน์ก่อนหน้า</b>:<br>2 + 5 = 7<br>5 + 7 = 12<br>7 + 12 = 19<br>12 + 19 = 31<br><b>19 + 31 = 50</b>",
+                    "think": "ถ้าลบหาผลต่างแล้วได้เลขที่หน้าตาคล้ายโจทย์เอง ให้ลองเอา <b>2 พจน์ติดกันบวกกัน</b> เพื่อเช็กว่าเท่ากับพจน์ถัดไปหรือไม่",
+                    "quick": "จับ 2 ตัวท้ายบวกกันทันที: <b>19 + 31 = 50</b>"
+                },
+                {
+                    "cat": "ฟีโบนักชี/รวมพจน์",
+                    "series": [
+                                        "3",
+                                        "4",
+                                        "7",
+                                        "11",
+                                        "18",
+                                        "29",
+                                        "?"
+                    ],
+                    "options": [
+                                        "42",
+                                        "47",
+                                        "49",
+                                        "51"
+                    ],
+                    "correct": 1,
+                    "steps": "รูปแบบ <b>ผลบวก 2 พจน์ก่อนหน้า</b>:<br>3 + 4 = 7<br>4 + 7 = 11<br>7 + 11 = 18<br>11 + 18 = 29<br><b>18 + 29 = 47</b>",
+                    "think": "ถ้าลบหาผลต่างแล้วได้เลขที่หน้าตาคล้ายโจทย์เอง ให้ลองเอา <b>2 พจน์ติดกันบวกกัน</b> เพื่อเช็กว่าเท่ากับพจน์ถัดไปหรือไม่",
+                    "quick": "จับ 2 ตัวท้ายบวกกันทันที: <b>18 + 29 = 47</b>"
+                },
+                {
+                    "cat": "ฟีโบนักชี/รวมพจน์",
+                    "series": [
+                                        "3",
+                                        "5",
+                                        "8",
+                                        "13",
+                                        "21",
+                                        "34",
+                                        "?"
+                    ],
+                    "options": [
+                                        "51",
+                                        "53",
+                                        "55",
+                                        "59"
+                    ],
+                    "correct": 2,
+                    "steps": "รูปแบบ <b>ผลบวก 2 พจน์ก่อนหน้า</b>:<br>3 + 5 = 8<br>5 + 8 = 13<br>8 + 13 = 21<br>13 + 21 = 34<br><b>21 + 34 = 55</b>",
+                    "think": "ถ้าลบหาผลต่างแล้วได้เลขที่หน้าตาคล้ายโจทย์เอง ให้ลองเอา <b>2 พจน์ติดกันบวกกัน</b> เพื่อเช็กว่าเท่ากับพจน์ถัดไปหรือไม่",
+                    "quick": "จับ 2 ตัวท้ายบวกกันทันที: <b>21 + 34 = 55</b>"
+                },
+                {
+                    "cat": "ฟีโบนักชี/รวมพจน์",
+                    "series": [
+                                        "4",
+                                        "5",
+                                        "9",
+                                        "14",
+                                        "23",
+                                        "37",
+                                        "?"
+                    ],
+                    "options": [
+                                        "60",
+                                        "64",
+                                        "66",
+                                        "70"
+                    ],
+                    "correct": 0,
+                    "steps": "รูปแบบ <b>ผลบวก 2 พจน์ก่อนหน้า</b>:<br>4 + 5 = 9<br>5 + 9 = 14<br>9 + 14 = 23<br>14 + 23 = 37<br><b>23 + 37 = 60</b>",
+                    "think": "ถ้าลบหาผลต่างแล้วได้เลขที่หน้าตาคล้ายโจทย์เอง ให้ลองเอา <b>2 พจน์ติดกันบวกกัน</b> เพื่อเช็กว่าเท่ากับพจน์ถัดไปหรือไม่",
+                    "quick": "จับ 2 ตัวท้ายบวกกันทันที: <b>23 + 37 = 60</b>"
+                },
+                {
+                    "cat": "ฟีโบนักชี/รวมพจน์",
+                    "series": [
+                                        "0",
+                                        "1",
+                                        "1",
+                                        "2",
+                                        "3",
+                                        "5",
+                                        "?"
+                    ],
+                    "options": [
+                                        "5",
+                                        "7",
+                                        "8",
+                                        "12"
+                    ],
+                    "correct": 2,
+                    "steps": "รูปแบบ <b>ฟีโบนักชีมาตรฐาน (เริ่ม 0, 1)</b>:<br>0 + 1 = 1<br>1 + 1 = 2<br>1 + 2 = 3<br>2 + 3 = 5<br><b>3 + 5 = 8</b>",
+                    "think": "ถ้าลบหาผลต่างแล้วได้เลขที่หน้าตาคล้ายโจทย์เอง ให้ลองเอา <b>2 พจน์ติดกันบวกกัน</b> เพื่อเช็กว่าเท่ากับพจน์ถัดไปหรือไม่",
+                    "quick": "จับ 2 ตัวท้ายบวกกันทันที: <b>3 + 5 = 8</b>"
+                },
+                {
+                    "cat": "ฟีโบนักชี/รวมพจน์",
+                    "series": [
+                                        "1",
+                                        "1",
+                                        "2",
+                                        "4",
+                                        "7",
+                                        "13",
+                                        "24",
+                                        "?"
+                    ],
+                    "options": [
+                                        "39",
+                                        "44",
+                                        "47",
+                                        "54"
+                    ],
+                    "correct": 1,
+                    "steps": "รูปแบบ <b>ผลบวก 3 พจน์ก่อนหน้า</b>:<br>1 + 1 + 2 = 4<br>1 + 2 + 4 = 7<br>2 + 4 + 7 = 13<br>4 + 7 + 13 = 24<br><b>7 + 13 + 24 = 44</b>",
+                    "think": "หากบวก 2 พจน์ก่อนหน้าแล้วได้น้อยกว่าพจน์ถัดไป ให้ลองขยับเป็น <b>บวก 3 พจน์ก่อนหน้า</b> ทันที",
+                    "quick": "บวก 3 ตัวท้าย: <b>7 + 13 + 24 = 44</b> (หลักหน่วย 4)"
+                },
+                {
+                    "cat": "ฟีโบนักชี/รวมพจน์",
+                    "series": [
+                                        "2",
+                                        "3",
+                                        "4",
+                                        "9",
+                                        "16",
+                                        "29",
+                                        "54",
+                                        "?"
+                    ],
+                    "options": [
+                                        "94",
+                                        "99",
+                                        "104",
+                                        "105"
+                    ],
+                    "correct": 1,
+                    "steps": "รูปแบบ <b>ผลบวก 3 พจน์ก่อนหน้า</b>:<br>2 + 3 + 4 = 9<br>3 + 4 + 9 = 16<br>4 + 9 + 16 = 29<br>9 + 16 + 29 = 54<br><b>16 + 29 + 54 = 99</b>",
+                    "think": "หากบวก 2 พจน์ก่อนหน้าแล้วได้น้อยกว่าพจน์ถัดไป ให้ลองขยับเป็น <b>บวก 3 พจน์ก่อนหน้า</b> ทันที",
+                    "quick": "บวก 3 ตัวท้าย: <b>16 + 29 + 54 = 99</b> (หลักหน่วย 9)"
+                },
+                {
+                    "cat": "ฟีโบนักชี/รวมพจน์",
+                    "series": [
+                                        "1",
+                                        "3",
+                                        "4",
+                                        "8",
+                                        "15",
+                                        "27",
+                                        "50",
+                                        "?"
+                    ],
+                    "options": [
+                                        "90",
+                                        "92",
+                                        "95",
+                                        "102"
+                    ],
+                    "correct": 1,
+                    "steps": "รูปแบบ <b>ผลบวก 3 พจน์ก่อนหน้า</b>:<br>1 + 3 + 4 = 8<br>3 + 4 + 8 = 15<br>4 + 8 + 15 = 27<br>8 + 15 + 27 = 50<br><b>15 + 27 + 50 = 92</b>",
+                    "think": "หากบวก 2 พจน์ก่อนหน้าแล้วได้น้อยกว่าพจน์ถัดไป ให้ลองขยับเป็น <b>บวก 3 พจน์ก่อนหน้า</b> ทันที",
+                    "quick": "บวก 3 ตัวท้าย: <b>15 + 27 + 50 = 92</b> (หลักหน่วย 2)"
+                },
+                {
+                    "cat": "เศษส่วน",
+                    "series": [
+                                        "1/2",
+                                        "2/5",
+                                        "3/10",
+                                        "4/17",
+                                        "5/26",
+                                        "?"
+                    ],
+                    "options": [
+                                        "5/39",
+                                        "6/37",
+                                        "7/37",
+                                        "8/39"
+                    ],
+                    "correct": 1,
+                    "steps": "แยกคิดเศษและส่วนออกจากกัน:<br>• ตัวเศษ: 1, 2, 3, 4, 5 → เศษ +1 คงที่ → <b>6</b><br>• ตัวส่วน: 2, 5, 10, 17, 26 → ส่วนเป็น n²+1 (+3,+5,+7,+9,+11) → <b>37</b><br>คำตอบคือ <b>6/37</b>",
+                    "think": "อนุกรมเศษส่วน ก.พ. <b>ไม่ต้องแปลงเป็นทศนิยม</b> ให้แยกคิดแถวบน (เศษ) และแถวล่าง (ส่วน) ทีละแถว",
+                    "quick": "หาเศษก่อน (6) เพื่อตัดช้อยส์ แล้วค่อยเช็กส่วน (37) → <b>6/37</b>"
+                },
+                {
+                    "cat": "เศษส่วน",
+                    "series": [
+                                        "1/2",
+                                        "3/4",
+                                        "5/8",
+                                        "7/16",
+                                        "9/32",
+                                        "?"
+                    ],
+                    "options": [
+                                        "10/66",
+                                        "11/64",
+                                        "12/64",
+                                        "12/65"
+                    ],
+                    "correct": 1,
+                    "steps": "แยกคิดเศษและส่วนออกจากกัน:<br>• ตัวเศษ: 1, 3, 5, 7, 9 → เศษเป็นเลขคี่ (+2) → <b>11</b><br>• ตัวส่วน: 2, 4, 8, 16, 32 → ส่วนคูณ 2 ทุกขั้น → <b>64</b><br>คำตอบคือ <b>11/64</b>",
+                    "think": "อนุกรมเศษส่วน ก.พ. <b>ไม่ต้องแปลงเป็นทศนิยม</b> ให้แยกคิดแถวบน (เศษ) และแถวล่าง (ส่วน) ทีละแถว",
+                    "quick": "หาเศษก่อน (11) เพื่อตัดช้อยส์ แล้วค่อยเช็กส่วน (64) → <b>11/64</b>"
+                },
+                {
+                    "cat": "เศษส่วน",
+                    "series": [
+                                        "2/3",
+                                        "4/5",
+                                        "6/7",
+                                        "8/9",
+                                        "10/11",
+                                        "?"
+                    ],
+                    "options": [
+                                        "11/13",
+                                        "11/15",
+                                        "12/13",
+                                        "14/15"
+                    ],
+                    "correct": 2,
+                    "steps": "แยกคิดเศษและส่วนออกจากกัน:<br>• ตัวเศษ: 2, 4, 6, 8, 10 → เศษ +2 คงที่ → <b>12</b><br>• ตัวส่วน: 3, 5, 7, 9, 11 → ส่วน +2 คงที่ → <b>13</b><br>คำตอบคือ <b>12/13</b>",
+                    "think": "อนุกรมเศษส่วน ก.พ. <b>ไม่ต้องแปลงเป็นทศนิยม</b> ให้แยกคิดแถวบน (เศษ) และแถวล่าง (ส่วน) ทีละแถว",
+                    "quick": "หาเศษก่อน (12) เพื่อตัดช้อยส์ แล้วค่อยเช็กส่วน (13) → <b>12/13</b>"
+                },
+                {
+                    "cat": "เศษส่วน",
+                    "series": [
+                                        "1/3",
+                                        "2/5",
+                                        "4/7",
+                                        "7/9",
+                                        "11/11",
+                                        "?"
+                    ],
+                    "options": [
+                                        "15/15",
+                                        "16/11",
+                                        "16/13",
+                                        "16/15"
+                    ],
+                    "correct": 2,
+                    "steps": "แยกคิดเศษและส่วนออกจากกัน:<br>• ตัวเศษ: 1, 2, 4, 7, 11 → เศษ +1,+2,+3,+4,+5 → <b>16</b><br>• ตัวส่วน: 3, 5, 7, 9, 11 → ส่วน +2 คงที่ → <b>13</b><br>คำตอบคือ <b>16/13</b>",
+                    "think": "อนุกรมเศษส่วน ก.พ. <b>ไม่ต้องแปลงเป็นทศนิยม</b> ให้แยกคิดแถวบน (เศษ) และแถวล่าง (ส่วน) ทีละแถว",
+                    "quick": "หาเศษก่อน (16) เพื่อตัดช้อยส์ แล้วค่อยเช็กส่วน (13) → <b>16/13</b>"
+                },
+                {
+                    "cat": "เศษส่วน",
+                    "series": [
+                                        "1/2",
+                                        "1/3",
+                                        "2/5",
+                                        "3/8",
+                                        "5/13",
+                                        "?"
+                    ],
+                    "options": [
+                                        "7/21",
+                                        "8/21",
+                                        "8/23",
+                                        "10/23"
+                    ],
+                    "correct": 1,
+                    "steps": "แยกคิดเศษและส่วนออกจากกัน:<br>• ตัวเศษ: 1, 1, 2, 3, 5 → เศษเป็นฟีโบนักชี → <b>8</b><br>• ตัวส่วน: 2, 3, 5, 8, 13 → ส่วนเป็นฟีโบนักชี → <b>21</b><br>คำตอบคือ <b>8/21</b>",
+                    "think": "อนุกรมเศษส่วน ก.พ. <b>ไม่ต้องแปลงเป็นทศนิยม</b> ให้แยกคิดแถวบน (เศษ) และแถวล่าง (ส่วน) ทีละแถว",
+                    "quick": "หาเศษก่อน (8) เพื่อตัดช้อยส์ แล้วค่อยเช็กส่วน (21) → <b>8/21</b>"
+                },
+                {
+                    "cat": "เศษส่วน",
+                    "series": [
+                                        "3/4",
+                                        "5/7",
+                                        "7/12",
+                                        "9/19",
+                                        "11/28",
+                                        "?"
+                    ],
+                    "options": [
+                                        "13/37",
+                                        "13/39",
+                                        "13/40",
+                                        "13/41"
+                    ],
+                    "correct": 1,
+                    "steps": "แยกคิดเศษและส่วนออกจากกัน:<br>• ตัวเศษ: 3, 5, 7, 9, 11 → เศษ +2 คงที่ → <b>13</b><br>• ตัวส่วน: 4, 7, 12, 19, 28 → ส่วน +3,+5,+7,+9,+11 → <b>39</b><br>คำตอบคือ <b>13/39</b>",
+                    "think": "อนุกรมเศษส่วน ก.พ. <b>ไม่ต้องแปลงเป็นทศนิยม</b> ให้แยกคิดแถวบน (เศษ) และแถวล่าง (ส่วน) ทีละแถว",
+                    "quick": "หาเศษก่อน (13) เพื่อตัดช้อยส์ แล้วค่อยเช็กส่วน (39) → <b>13/39</b>"
+                },
+                {
+                    "cat": "เศษส่วน",
+                    "series": [
+                                        "1/2",
+                                        "4/5",
+                                        "9/10",
+                                        "16/17",
+                                        "25/26",
+                                        "?"
+                    ],
+                    "options": [
+                                        "35/39",
+                                        "36/37",
+                                        "37/38",
+                                        "38/39"
+                    ],
+                    "correct": 1,
+                    "steps": "แยกคิดเศษและส่วนออกจากกัน:<br>• ตัวเศษ: 1, 4, 9, 16, 25 → เศษเป็น n² → <b>36</b><br>• ตัวส่วน: 2, 5, 10, 17, 26 → ส่วนเป็น เศษ + 1 → <b>37</b><br>คำตอบคือ <b>36/37</b>",
+                    "think": "อนุกรมเศษส่วน ก.พ. <b>ไม่ต้องแปลงเป็นทศนิยม</b> ให้แยกคิดแถวบน (เศษ) และแถวล่าง (ส่วน) ทีละแถว",
+                    "quick": "หาเศษก่อน (36) เพื่อตัดช้อยส์ แล้วค่อยเช็กส่วน (37) → <b>36/37</b>"
+                },
+                {
+                    "cat": "เศษส่วน",
+                    "series": [
+                                        "2/3",
+                                        "5/7",
+                                        "8/11",
+                                        "11/15",
+                                        "14/19",
+                                        "?"
+                    ],
+                    "options": [
+                                        "16/23",
+                                        "16/25",
+                                        "17/23",
+                                        "18/24"
+                    ],
+                    "correct": 2,
+                    "steps": "แยกคิดเศษและส่วนออกจากกัน:<br>• ตัวเศษ: 2, 5, 8, 11, 14 → เศษ +3 คงที่ → <b>17</b><br>• ตัวส่วน: 3, 7, 11, 15, 19 → ส่วน +4 คงที่ → <b>23</b><br>คำตอบคือ <b>17/23</b>",
+                    "think": "อนุกรมเศษส่วน ก.พ. <b>ไม่ต้องแปลงเป็นทศนิยม</b> ให้แยกคิดแถวบน (เศษ) และแถวล่าง (ส่วน) ทีละแถว",
+                    "quick": "หาเศษก่อน (17) เพื่อตัดช้อยส์ แล้วค่อยเช็กส่วน (23) → <b>17/23</b>"
+                },
+                {
+                    "cat": "เศษส่วน",
+                    "series": [
+                                        "1/4",
+                                        "2/6",
+                                        "3/8",
+                                        "5/10",
+                                        "8/12",
+                                        "?"
+                    ],
+                    "options": [
+                                        "12/14",
+                                        "12/16",
+                                        "13/12",
+                                        "13/14"
+                    ],
+                    "correct": 3,
+                    "steps": "แยกคิดเศษและส่วนออกจากกัน:<br>• ตัวเศษ: 1, 2, 3, 5, 8 → เศษเป็นฟีโบนักชี → <b>13</b><br>• ตัวส่วน: 4, 6, 8, 10, 12 → ส่วน +2 คงที่ → <b>14</b><br>คำตอบคือ <b>13/14</b>",
+                    "think": "อนุกรมเศษส่วน ก.พ. <b>ไม่ต้องแปลงเป็นทศนิยม</b> ให้แยกคิดแถวบน (เศษ) และแถวล่าง (ส่วน) ทีละแถว",
+                    "quick": "หาเศษก่อน (13) เพื่อตัดช้อยส์ แล้วค่อยเช็กส่วน (14) → <b>13/14</b>"
+                },
+                {
+                    "cat": "เศษส่วน",
+                    "series": [
+                                        "2/1",
+                                        "3/4",
+                                        "5/9",
+                                        "7/16",
+                                        "11/25",
+                                        "?"
+                    ],
+                    "options": [
+                                        "12/36",
+                                        "12/38",
+                                        "13/36",
+                                        "13/37"
+                    ],
+                    "correct": 2,
+                    "steps": "แยกคิดเศษและส่วนออกจากกัน:<br>• ตัวเศษ: 2, 3, 5, 7, 11 → เศษเป็นจำนวนเฉพาะ → <b>13</b><br>• ตัวส่วน: 1, 4, 9, 16, 25 → ส่วนเป็น n² → <b>36</b><br>คำตอบคือ <b>13/36</b>",
+                    "think": "อนุกรมเศษส่วน ก.พ. <b>ไม่ต้องแปลงเป็นทศนิยม</b> ให้แยกคิดแถวบน (เศษ) และแถวล่าง (ส่วน) ทีละแถว",
+                    "quick": "หาเศษก่อน (13) เพื่อตัดช้อยส์ แล้วค่อยเช็กส่วน (36) → <b>13/36</b>"
+                }
+            ],
+            english: [],
+            law: []
+        };
+
+        let currentSubject = 'series';
+        let currentFilter = 'all';
+        let answers = {}; // subject -> { idx: { selected, correct } }
+
+        // Timer state
+        let timerInterval = null;
+        let timerRunning = false;
+        let elapsedSeconds = 0;
+        let remainingSeconds = 0;
+        let timerMode = 'up';
+
+        const filterToolbar = document.getElementById('filterToolbar');
+        const container = document.getElementById('quizContainer');
+        const keyGrid = document.getElementById('keyGrid');
+        const answerKeyBox = document.getElementById('answerKeyBox');
+        const statBar = document.getElementById('statBar');
+
+        function getSubjectAnswers() {
+            if (!answers[currentSubject]) answers[currentSubject] = {};
+            return answers[currentSubject];
+        }
+
+        function formatTime(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+        }
+
+        function updateTimerDisplay() {
+            const el = document.getElementById('timerDisplay');
+            if (timerMode === 'up') {
+                el.textContent = formatTime(elapsedSeconds);
+                el.classList.remove('warning', 'danger');
+            } else {
+                el.textContent = formatTime(remainingSeconds);
+                el.classList.remove('warning', 'danger');
+                if (remainingSeconds <= 60) el.classList.add('danger');
+                else if (remainingSeconds <= 180) el.classList.add('warning');
+            }
+            updateAvgTime();
+        }
+
+        function updateAvgTime() {
+            const ansCount = Object.keys(getSubjectAnswers()).length;
+            const avgEl = document.getElementById('avgTimeDisplay');
+            if (ansCount === 0 || elapsedSeconds === 0) {
+                avgEl.textContent = '-';
+                return;
+            }
+            const avg = Math.round(elapsedSeconds / ansCount);
+            avgEl.textContent = avg + ' วิ/ข้อ';
+        }
+
+        function startPauseTimer() {
+            const btn = document.getElementById('timerStartBtn');
+            if (timerRunning) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                btn.textContent = 'ทำต่อ';
+                return;
+            }
+            if (timerMode !== 'up' && remainingSeconds <= 0) {
+                remainingSeconds = parseInt(timerMode, 10) * 60;
+                elapsedSeconds = 0;
+            }
+            timerRunning = true;
+            btn.textContent = 'พักเวลา';
+            timerInterval = setInterval(() => {
+                elapsedSeconds++;
+                if (timerMode !== 'up') {
+                    remainingSeconds--;
+                    if (remainingSeconds <= 0) {
+                        remainingSeconds = 0;
+                        clearInterval(timerInterval);
+                        timerRunning = false;
+                        btn.textContent = 'หมดเวลา';
+                        updateTimerDisplay();
+                        alert('หมดเวลาทำข้อสอบแล้วครับ! ลองกด "แสดงเฉลยทั้งหมด" เพื่อตรวจคะแนนและทบทวนวิธีคิดได้เลย');
+                        return;
+                    }
+                }
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            elapsedSeconds = 0;
+            timerMode = document.getElementById('timerMode').value;
+            remainingSeconds = timerMode === 'up' ? 0 : parseInt(timerMode, 10) * 60;
+            document.getElementById('timerStartBtn').textContent = 'เริ่มจับเวลา';
+            updateTimerDisplay();
+        }
+
+        function renderFilters() {
+            const qs = examBank[currentSubject] || [];
+            if (qs.length === 0) {
+                filterToolbar.innerHTML = '';
+                return;
+            }
+            const cats = [...new Set(qs.map(q => q.cat))];
+            let html = `<button class="filterBtn ${currentFilter === 'all' ? 'active' : ''}" data-cat="all" style="--dot:var(--accent)">ทั้งหมด (${qs.length} ข้อ)</button>`;
+            cats.forEach(c => {
+                const count = qs.filter(q => q.cat === c).length;
+                const dot = catColors[c] || '#f2b134';
+                html += `<button class="filterBtn ${currentFilter === c ? 'active' : ''}" data-cat="${c}" style="--dot:${dot}">${c} (${count})</button>`;
+            });
+            filterToolbar.innerHTML = html;
+            filterToolbar.querySelectorAll('.filterBtn').forEach(btn => {
+                btn.addEventListener('click', () => applyFilter(btn.dataset.cat));
+            });
+        }
+
+        function renderSeriesVisual(seriesArr) {
+            return `<div class="seriesBox">` +
+                seriesArr.map((item, idx) => {
+                    const isBlank = item === '?';
+                    const box = `<span class="seriesItem ${isBlank ? 'blank' : ''}">${item}</span>`;
+                    return idx < seriesArr.length - 1 ? box + `<span class="seriesArrow">→</span>` : box;
+                }).join('') +
+                `</div>`;
+        }
+
+        function render() {
+            const qs = examBank[currentSubject] || [];
+            renderFilters();
+
+            if (qs.length === 0) {
+                statBar.classList.add('hidden');
+                answerKeyBox.classList.add('hidden');
+                const title = currentSubject === 'english' ? 'ภาษาอังกฤษ (ก.พ. ปี 70)' : 'กฎหมาย (ความรู้และลักษณะการเป็นข้าราชการที่ดี)';
+                container.innerHTML = `
+                    <div class="comingSoon">
+                        <h2>${title}</h2>
+                        <p>เตรียมพื้นที่ไว้ในไฟล์นี้เรียบร้อยแล้วครับ<br>เมื่อส่งไฟล์ข้อสอบหรือต้องการให้สร้างข้อสอบวิชานี้ สามารถเพิ่มต่อใน <code>examBank.${currentSubject}</code> ได้ทันที</p>
+                    </div>`;
+                return;
+            }
+
+            statBar.classList.remove('hidden');
+            answerKeyBox.classList.remove('hidden');
+            document.getElementById('totalCount').textContent = qs.length;
+
+            const subAns = getSubjectAnswers();
+            container.innerHTML = '';
+            keyGrid.innerHTML = '';
+
+            qs.forEach((q, i) => {
+                const color = catColors[q.cat] || '#f2b134';
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.setProperty('--catcolor', color);
+                card.dataset.cat = q.cat;
+                card.dataset.idx = i;
+
+                const qPrompt = q.series
+                    ? `<div class="qtext">จงหาจำนวนถัดไปของอนุกรมต่อไปนี้</div>${renderSeriesVisual(q.series)}`
+                    : `<div class="qtext">${q.q}</div>`;
+
+                const optionsHtml = q.options.map((optText, oi) => {
+                    let cls = 'opt';
+                    if (subAns[i] !== undefined) {
+                        cls += ' disabled';
+                        if (oi === q.correct) cls += ' correct';
+                        if (oi === subAns[i].selected && !subAns[i].correct) cls += ' wrong';
+                    }
+                    return `<div class="${cls}" data-oi="${oi}"><span class="letter">${letters[oi]}</span><span>${optText}</span></div>`;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="cardTop">
+                        <span class="qnum">ข้อที่ ${i + 1}</span>
+                        <span class="catTag">${q.cat}</span>
+                    </div>
+                    ${qPrompt}
+                    <div class="options">${optionsHtml}</div>
+                    <div class="explain ${subAns[i] !== undefined ? 'show' : ''}">
+                        <div class="explainHead">✅ เฉลย: ${letters[q.correct]}. ${q.options[q.correct]}</div>
+                        <div class="explainGrid">
+                            <div class="exBlock steps">
+                                <div class="exTitle">📘 วิธีทำทีละขั้น</div>
+                                <div class="exBody">${q.steps}</div>
+                            </div>
+                            <div class="exBlock think">
+                                <div class="exTitle">🧠 ลำดับการคิด</div>
+                                <div class="exBody">${q.think}</div>
+                            </div>
+                            <div class="exBlock quick">
+                                <div class="exTitle">⚡ คิดแบบรวดเร็ว (ทริคห้องสอบ)</div>
+                                <div class="exBody">${q.quick}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                card.querySelectorAll('.opt').forEach(optEl => {
+                    optEl.addEventListener('click', () => selectAnswer(i, parseInt(optEl.dataset.oi, 10)));
+                });
+
+                container.appendChild(card);
+
+                const keyCell = document.createElement('div');
+                keyCell.innerHTML = `${i + 1}. <b>${letters[q.correct]}</b>`;
+                keyGrid.appendChild(keyCell);
+            });
+
+            applyFilter(currentFilter);
+            updateStats();
+        }
+
+        function selectAnswer(qIdx, optIdx) {
+            const subAns = getSubjectAnswers();
+            if (subAns[qIdx] !== undefined) return;
+            // เริ่มจับเวลาอัตโนมัติเมื่อเริ่มทำข้อแรก
+            if (!timerRunning && elapsedSeconds === 0 && Object.keys(subAns).length === 0) {
+                startPauseTimer();
+            }
+
+            const q = examBank[currentSubject][qIdx];
+            const isCorrect = optIdx === q.correct;
+            subAns[qIdx] = { selected: optIdx, correct: isCorrect };
+
+            const card = container.querySelector(`.card[data-idx="${qIdx}"]`);
+            card.querySelectorAll('.opt').forEach((el, oi) => {
+                el.classList.add('disabled');
+                if (oi === q.correct) el.classList.add('correct');
+                if (oi === optIdx && !isCorrect) el.classList.add('wrong');
+            });
+            card.querySelector('.explain').classList.add('show');
+            updateStats();
+            updateAvgTime();
+        }
+
+        function revealAll() {
+            const qs = examBank[currentSubject] || [];
+            qs.forEach((q, i) => {
+                const card = container.querySelector(`.card[data-idx="${i}"]`);
+                if (!card) return;
+                card.querySelectorAll('.opt').forEach((el, oi) => {
+                    el.classList.add('disabled');
+                    if (oi === q.correct) el.classList.add('correct');
+                });
+                card.querySelector('.explain').classList.add('show');
+            });
+        }
+
+        function resetQuiz() {
+            answers[currentSubject] = {};
+            resetTimer();
+            render();
+        }
+
+        function updateStats() {
+            const qs = examBank[currentSubject] || [];
+            const subAns = getSubjectAnswers();
+            const keys = Object.keys(subAns);
+            const answered = keys.length;
+            const correct = keys.filter(k => subAns[k].correct).length;
+            const wrong = answered - correct;
+            document.getElementById('answeredCount').textContent = answered;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('wrongCount').textContent = wrong;
+            const pct = qs.length ? (answered / qs.length * 100) : 0;
+            document.getElementById('progressFill').style.width = pct + '%';
+        }
+
+        function applyFilter(cat) {
+            currentFilter = cat;
+            container.querySelectorAll('.card').forEach(card => {
+                card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+            });
+            filterToolbar.querySelectorAll('.filterBtn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cat === cat);
+            });
+        }
+
+        // Event bindings
+        document.querySelectorAll('.subjectTab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.subjectTab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentSubject = tab.dataset.subject;
+                currentFilter = 'all';
+                render();
+            });
+        });
+
+        document.getElementById('revealAllBtn').addEventListener('click', revealAll);
+        document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+        document.getElementById('timerStartBtn').addEventListener('click', startPauseTimer);
+        document.getElementById('timerResetBtn').addEventListener('click', resetTimer);
+        document.getElementById('timerMode').addEventListener('change', resetTimer);
+
+        render();
+        updateTimerDisplay();
+    </script>
+
+</body>
+
+</html>
